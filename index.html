@@ -4,6 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Lapor Pak SCRMS</title>
+
+  <!-- PWA & Favicons -->
+  <link rel="icon" type="image/x-icon" href="./favicon.ico" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+  <link rel="manifest" href="./site.webmanifest" />
+  <meta name="theme-color" content="#0b0f17" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -35,31 +46,37 @@
 
   <!-- TOP NAVBAR -->
   <header class="sticky top-0 z-30 border-b border-slate-800/80 bg-[#0b0f17]/95 backdrop-blur">
-    <div class="mx-auto flex max-w-5xl items-center justify-between px-3.5 py-2.5 sm:px-4 sm:py-3">
+    <div id="topNavInner" class="mx-auto max-w-5xl flex items-center justify-between px-3.5 py-2.5 sm:px-4 sm:py-3 transition-all">
       <div class="flex items-center gap-2.5">
-        <div class="flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-lg bg-sky-500/15 text-sky-400 text-xs sm:text-sm font-bold border border-sky-500/30">
-          LP
-        </div>
+        <img src="./android-chrome-192x192.png" alt="Logo Lapor Pak SCRMS"
+          class="h-8 w-8 sm:h-9 sm:w-9 rounded-lg border border-sky-500/30 object-cover bg-slate-900" />
         <div>
           <h1 class="text-sm sm:text-base font-bold tracking-tight text-white leading-tight">Lapor Pak SCRMS</h1>
           <p id="navSubtitle" class="text-[11px] sm:text-xs text-slate-400">Sistem Pelaporan Pickup Kurir</p>
         </div>
       </div>
 
-      <div id="sessionActions" class="hidden items-center gap-1.5 sm:gap-2">
-        <span id="userBadge" class="hidden md:inline-block rounded-full bg-slate-800 px-3 py-1 text-xs font-medium text-sky-300 border border-slate-700"></span>
-        <button id="btnOpenChangePin" onclick="openChangePinModal()" class="hidden rounded-lg border border-slate-700 bg-slate-800/90 px-2.5 py-1.5 text-xs font-medium text-slate-200 hover:bg-slate-700 transition">
-          Ganti PIN
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <button id="btnInstallPwa" onclick="installPwaApp()"
+          class="hidden rounded-lg border border-emerald-500/40 bg-emerald-500/15 px-2.5 py-1.5 text-xs font-semibold text-emerald-300 hover:bg-emerald-500/25 transition">
+          + Install App
         </button>
-        <button onclick="logout()" class="rounded-lg border border-rose-500/30 bg-rose-500/10 px-2.5 py-1.5 text-xs font-medium text-rose-300 hover:bg-rose-500/20 transition">
-          Keluar
-        </button>
+
+        <div id="sessionActions" class="hidden items-center gap-1.5 sm:gap-2">
+          <span id="userBadge" class="hidden md:inline-block rounded-full bg-slate-800 px-3 py-1 text-xs font-medium text-sky-300 border border-slate-700"></span>
+          <button id="btnOpenChangePin" onclick="openChangePinModal()" class="hidden rounded-lg border border-slate-700 bg-slate-800/90 px-2.5 py-1.5 text-xs font-medium text-slate-200 hover:bg-slate-700 transition">
+            Ganti PIN
+          </button>
+          <button onclick="logout()" class="rounded-lg border border-rose-500/30 bg-rose-500/10 px-2.5 py-1.5 text-xs font-medium text-rose-300 hover:bg-rose-500/20 transition">
+            Keluar
+          </button>
+        </div>
       </div>
     </div>
   </header>
 
   <!-- MAIN CONTAINER -->
-  <main class="mx-auto max-w-5xl px-3.5 py-4 sm:px-4 sm:py-6">
+  <main id="mainContainer" class="mx-auto max-w-5xl px-3.5 py-4 sm:px-4 sm:py-6 transition-all">
 
     <!-- GLOBAL ALERT -->
     <div id="alertBox" class="hidden mb-4 rounded-xl border px-3.5 py-2.5 text-xs sm:text-sm"></div>
@@ -202,7 +219,6 @@
               </span>
             </div>
 
-            <!-- Live Camera Viewfinder -->
             <div id="cameraStage" class="hidden space-y-2.5">
               <div class="relative overflow-hidden rounded-xl border border-sky-500/40 bg-black aspect-[4/3]">
                 <video id="cameraVideo" autoplay playsinline muted class="h-full w-full object-cover"></video>
@@ -222,7 +238,6 @@
               </button>
             </div>
 
-            <!-- Tombol Mulai / Ulang Foto -->
             <div id="cameraControls" class="grid grid-cols-2 gap-2">
               <button type="button" onclick="startCameraStep(1)"
                 class="rounded-xl border border-sky-500/40 bg-sky-500/10 px-3 py-2.5 text-xs font-semibold text-sky-300 hover:bg-sky-500/20 transition">
@@ -234,7 +249,6 @@
               </button>
             </div>
 
-            <!-- Hasil Stitch Preview -->
             <div id="stitchedPreviewBox" class="hidden space-y-2 pt-1">
               <div class="flex items-center justify-between">
                 <span class="text-[11px] font-semibold text-emerald-300">✓ Hasil Gabungan Armada (70%) + Sekuriti (30%)</span>
@@ -271,7 +285,7 @@
     </section>
 
     <!-- ===================================================== -->
-    <!-- VIEW 3: HALAMAN ADMIN (DASHBOARD & SETTING)           -->
+    <!-- VIEW 3: HALAMAN ADMIN (RESPONSIF LAPTOP & PONSEL)       -->
     <!-- ===================================================== -->
     <section id="viewAdmin" class="hidden space-y-5">
       <div class="flex flex-wrap items-center justify-between gap-3">
@@ -290,7 +304,7 @@
 
       <!-- SUB-TAB A: DASHBOARD LAPORAN -->
       <div id="adminDashboardTab" class="space-y-5">
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
           <div class="rounded-2xl border border-slate-800 bg-[#121826] p-4">
             <p class="text-xs text-slate-400">Laporan Hari Ini</p>
             <p id="statTodayCount" class="mt-1 text-2xl font-bold text-white">0</p>
@@ -309,7 +323,7 @@
           </div>
         </div>
 
-        <div class="rounded-2xl border border-slate-800 bg-[#121826] p-4 grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div class="rounded-2xl border border-slate-800 bg-[#121826] p-4 grid grid-cols-1 md:grid-cols-3 gap-3">
           <input id="filterSearch" oninput="renderAdminLogs()" type="text" placeholder="Cari nama sekuriti / no pol / ID..."
             class="rounded-xl border border-slate-700 bg-[#0b0f17] px-3 py-2 text-xs text-white focus:border-sky-400 focus:outline-none" />
           <select id="filterKurir" onchange="renderAdminLogs()"
@@ -320,7 +334,13 @@
             class="rounded-xl border border-slate-700 bg-[#0b0f17] px-3 py-2 text-xs text-white focus:border-sky-400 focus:outline-none" />
         </div>
 
-        <div class="rounded-2xl border border-slate-800 bg-[#121826] p-4 overflow-x-auto">
+        <!-- Mode Ponsel (Portrait): Card List -->
+        <div id="adminLogsMobileCards" class="space-y-2.5 md:hidden">
+          <p class="py-5 text-center text-xs text-slate-400">Memuat laporan...</p>
+        </div>
+
+        <!-- Mode Laptop / Layar Lebar: Tabel Luas -->
+        <div class="hidden md:block rounded-2xl border border-slate-800 bg-[#121826] p-4 overflow-x-auto">
           <table class="w-full text-left text-xs">
             <thead class="border-b border-slate-800 text-slate-400">
               <tr>
@@ -343,9 +363,9 @@
 
       <!-- SUB-TAB B: SETTING (USER & KURIR) -->
       <div id="adminSettingTab" class="hidden space-y-6">
-        <div class="rounded-2xl border border-slate-800 bg-[#121826] p-5">
+        <div class="rounded-2xl border border-slate-800 bg-[#121826] p-4 sm:p-5">
           <h3 class="text-sm font-bold text-white mb-3">Tambah Staf Sekuriti / Admin</h3>
-          <form onsubmit="addUser(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+          <form onsubmit="addUser(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
             <input id="newUserName" type="text" required placeholder="Nama lengkap staf"
               class="rounded-xl border border-slate-700 bg-[#0b0f17] px-3 py-2.5 text-xs text-white focus:border-sky-400 focus:outline-none" />
             <select id="newUserRole"
@@ -361,7 +381,7 @@
           </form>
         </div>
 
-        <div class="rounded-2xl border border-slate-800 bg-[#121826] p-5 overflow-x-auto">
+        <div class="rounded-2xl border border-slate-800 bg-[#121826] p-4 sm:p-5 overflow-x-auto">
           <h3 class="text-sm font-bold text-white mb-3">Kelola Akun, Reset PIN &amp; Status Aktif</h3>
           <table class="w-full text-left text-xs">
             <thead class="border-b border-slate-800 text-slate-400">
@@ -381,7 +401,7 @@
           </table>
         </div>
 
-        <div class="rounded-2xl border border-slate-800 bg-[#121826] p-5 space-y-4">
+        <div class="rounded-2xl border border-slate-800 bg-[#121826] p-4 sm:p-5 space-y-4">
           <h3 class="text-sm font-bold text-white">Kelola Daftar Ekspedisi / Kurir</h3>
           <form onsubmit="addKurir(event)" class="flex flex-col sm:flex-row gap-2.5">
             <input id="newKurirKode" type="text" required placeholder="Kode (misal: LION)"
@@ -393,7 +413,7 @@
             </button>
           </form>
 
-          <div id="adminKurirList" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5"></div>
+          <div id="adminKurirList" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
         </div>
       </div>
     </section>
@@ -505,10 +525,33 @@
 
     // State Kamera Dual-Capture
     let currentStream = null;
-    let activeCameraStep = 0; // 1 = Armada (Belakang), 2 = Selfie Sekuriti (Depan)
+    let activeCameraStep = 0;
     let rearPhotoCanvas = null;
     let frontPhotoCanvas = null;
     let stitchedBase64 = '';
+
+    // State PWA Install Prompt
+    let deferredInstallPrompt = null;
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      document.getElementById('btnInstallPwa').classList.remove('hidden');
+    });
+
+    window.addEventListener('appinstalled', () => {
+      deferredInstallPrompt = null;
+      document.getElementById('btnInstallPwa').classList.add('hidden');
+      showAlert('Lapor Pak SCRMS berhasil diinstal ke perangkat.', 'success');
+    });
+
+    async function installPwaApp() {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      await deferredInstallPrompt.userChoice;
+      deferredInstallPrompt = null;
+      document.getElementById('btnInstallPwa').classList.add('hidden');
+    }
 
     window.addEventListener('DOMContentLoaded', () => {
       const saved = localStorage.getItem(STORAGE_KEY);
@@ -523,6 +566,17 @@
       }
       showLoginView();
     });
+
+    function setContainerWidthForRole(role) {
+      const navInner = document.getElementById('topNavInner');
+      const mainEl = document.getElementById('mainContainer');
+      const isWideAdmin = role === 'admin';
+
+      navInner.classList.toggle('max-w-7xl', isWideAdmin);
+      navInner.classList.toggle('max-w-5xl', !isWideAdmin);
+      mainEl.classList.toggle('max-w-7xl', isWideAdmin);
+      mainEl.classList.toggle('max-w-5xl', !isWideAdmin);
+    }
 
     function showAlert(message, type = 'info') {
       const box = document.getElementById('alertBox');
@@ -646,6 +700,7 @@
     }
 
     function showLoginView() {
+      setContainerWidthForRole(null);
       document.getElementById('viewLogin').classList.remove('hidden');
       document.getElementById('viewSecurity').classList.add('hidden');
       document.getElementById('viewAdmin').classList.add('hidden');
@@ -654,6 +709,7 @@
     }
 
     function enterAuthenticatedView() {
+      setContainerWidthForRole(session.role);
       document.getElementById('viewLogin').classList.add('hidden');
       document.getElementById('sessionActions').classList.remove('hidden');
       document.getElementById('sessionActions').classList.add('flex');
@@ -739,7 +795,6 @@
       const ctx = snap.getContext('2d');
 
       if (activeCameraStep === 2) {
-        // Un-mirror selfie agar tulisan/seragam tidak terbalik
         ctx.translate(snap.width, 0);
         ctx.scale(-1, 1);
       }
@@ -748,7 +803,6 @@
       if (activeCameraStep === 1) {
         rearPhotoCanvas = snap;
         updatePhotoStatusBadge();
-        // Otomatis lanjut buka kamera depan (Selfie)
         startCameraStep(2);
       } else {
         frontPhotoCanvas = snap;
@@ -793,9 +847,6 @@
     function buildStitchedCollage() {
       if (!rearPhotoCanvas || !frontPhotoCanvas) return;
 
-      // Kanvas kolase proporsional:
-      // Lebar total 1200px, Tinggi foto 660px + Footer watermark 90px = 750px
-      // Sisi Kiri (Armada): 70% (832px) | Sisi Kanan (Selfie Sekuriti): 30% (356px)
       const W = 1200;
       const photoH = 660;
       const footerH = 90;
@@ -810,17 +861,12 @@
       out.height = H;
       const ctx = out.getContext('2d');
 
-      // Latar gelap
       ctx.fillStyle = '#0b0f17';
       ctx.fillRect(0, 0, W, H);
 
-      // 1. Foto Armada (Kiri 70%)
       drawImageCover(ctx, rearPhotoCanvas, 0, 0, leftW, photoH);
-
-      // 2. Foto Selfie Sekuriti (Kanan 30%)
       drawImageCover(ctx, frontPhotoCanvas, leftW + gap, 0, rightW, photoH);
 
-      // Label kecil di sudut atas masing-masing frame
       ctx.fillStyle = 'rgba(11, 15, 23, 0.75)';
       ctx.fillRect(14, 14, 195, 32);
       ctx.fillStyle = '#38bdf8';
@@ -832,7 +878,6 @@
       ctx.fillStyle = '#34d399';
       ctx.fillText('PETUGAS SHIFT', leftW + gap + 26, 35);
 
-      // 3. Strip Watermark Bawah
       ctx.fillStyle = '#0f172a';
       ctx.fillRect(0, photoH, W, footerH);
       ctx.fillStyle = '#38bdf8';
@@ -856,7 +901,6 @@
         photoH + 68
       );
 
-      // Kompresi JPEG kualitas 0.78 (~150-240 KB)
       stitchedBase64 = out.toDataURL('image/jpeg', 0.78);
 
       const previewBox = document.getElementById('stitchedPreviewBox');
@@ -892,7 +936,6 @@
         return showAlert('Laporan ini belum memiliki lampiran foto.', 'info');
       }
       const fileId = extractDriveFileId(fotoUrl);
-      // Endpoint thumbnail sz=w1600 memuat gambar langsung di tag <img> tanpa blokir iframe Drive
       const directImgUrl = fileId
         ? `https://drive.google.com/thumbnail?id=${fileId}&sz=w1600`
         : fotoUrl;
@@ -1027,7 +1070,6 @@
         return showAlert('Silakan ambil Foto Armada dan Selfie Sekuriti terlebih dahulu.', 'error');
       }
 
-      // Regenerate watermark terakhir kali sebelum upload agar data terbaru tercetak
       buildStitchedCollage();
 
       const btn = document.getElementById('btnSubmitLaporan');
@@ -1242,8 +1284,11 @@
       });
 
       const tbody = document.getElementById('adminLogsBody');
+      const mobileCards = document.getElementById('adminLogsMobileCards');
+
       if (!filtered.length) {
         tbody.innerHTML = '<tr><td colspan="8" class="py-5 text-center text-slate-400">Tidak ada laporan yang cocok.</td></tr>';
+        mobileCards.innerHTML = '<p class="py-5 text-center text-xs text-slate-400">Tidak ada laporan yang cocok.</p>';
         return;
       }
 
@@ -1271,6 +1316,40 @@
             <td class="py-2.5 pr-3 whitespace-nowrap">${editCell}</td>
             <td class="py-2.5 whitespace-nowrap">${fotoCell}</td>
           </tr>
+        `;
+      }).join('');
+
+      mobileCards.innerHTML = filtered.map((r) => {
+        const editCount = r.edit_paket_count || 0;
+        const editBadge = editCount > 0
+          ? `<span class="rounded bg-amber-500/15 px-2 py-0.5 text-[10px] font-semibold text-amber-300">${editCount}x edit</span>`
+          : `<span class="rounded bg-slate-800 px-2 py-0.5 text-[10px] text-slate-400">0x edit</span>`;
+
+        const fotoBtn = r.foto_url
+          ? `<button type="button" onclick="openPhotoModal('${escapeAttr(r.foto_url)}', '${escapeAttr(r.ekspedisi + ' (' + r.log_id + ')')}', '${escapeAttr(r.timestamp + ' • Petugas: ' + r.nama_security + ' • NoPol: ' + (r.no_pol || '-'))}')"
+              class="rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3 py-1.5 text-xs font-semibold text-emerald-300 hover:bg-emerald-500/20 transition">
+              Lihat Foto
+            </button>`
+          : '';
+
+        return `
+          <div class="rounded-2xl border border-slate-800 bg-[#121826] p-3.5 space-y-2">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="text-xs font-bold text-sky-300">${escapeHtml(r.ekspedisi)}</span>
+                  ${editBadge}
+                </div>
+                <p class="text-[11px] text-slate-400 mt-0.5">${escapeHtml(r.timestamp)} • ${escapeHtml(r.log_id)}</p>
+              </div>
+              ${fotoBtn}
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 border-t border-slate-800/80 pt-2 text-xs text-slate-300">
+              <span>Petugas: <strong class="text-white">${escapeHtml(r.nama_security)}</strong></span>
+              <span>No. Pol: <strong class="font-mono text-white">${escapeHtml(r.no_pol || '-')}</strong></span>
+              <span>Paket: <strong class="text-white">${r.jumlah_paket !== '' ? escapeHtml(r.jumlah_paket) : '-'}</strong></span>
+            </div>
+          </div>
         `;
       }).join('');
     }
@@ -1438,6 +1517,12 @@
 
     function escapeAttr(str) {
       return escapeHtml(str).replace(/'/g, '&#39;');
+    }
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
     }
   </script>
 </body>
