@@ -1,4 +1,4 @@
-const CACHE_NAME = 'lapor-pak-scrms-v1';
+const CACHE_NAME = 'lapor-pak-scrms-v2';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
