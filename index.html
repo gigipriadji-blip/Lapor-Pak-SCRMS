@@ -250,8 +250,23 @@
               </span>
             </div>
 
+            <!-- Toggle Orientasi Khusus Retur (Default: Portrait) -->
+            <div id="returOrientationBar" class="hidden items-center justify-between gap-2 rounded-xl border border-slate-800 bg-[#121826] px-3 py-2">
+              <span class="text-[11px] font-medium text-slate-300">Orientasi Foto Retur:</span>
+              <div class="inline-flex rounded-lg bg-[#0b0f17] p-0.5 border border-slate-700">
+                <button type="button" id="returOrientPortrait" onclick="setReturOrientation('portrait')"
+                  class="rounded-md px-2.5 py-1 text-[11px] font-bold bg-amber-500 text-slate-950 transition">
+                  Portrait
+                </button>
+                <button type="button" id="returOrientLandscape" onclick="setReturOrientation('landscape')"
+                  class="rounded-md px-2.5 py-1 text-[11px] font-semibold text-slate-400 hover:text-white transition">
+                  Landscape
+                </button>
+              </div>
+            </div>
+
             <div id="paketCameraStage" class="hidden space-y-2.5">
-              <div class="relative overflow-hidden rounded-xl border border-sky-500/40 bg-black aspect-[4/3]">
+              <div id="paketCameraFrame" class="relative mx-auto overflow-hidden rounded-xl border border-sky-500/40 bg-black aspect-[4/3] w-full transition-all">
                 <video id="paketCameraVideo" autoplay playsinline muted class="h-full w-full object-cover"></video>
                 <div class="absolute top-2.5 left-2.5 right-2.5 flex items-center justify-between">
                   <span id="paketCameraModeLabel" class="rounded-lg bg-black/75 px-2.5 py-1 text-[11px] font-bold text-sky-300 backdrop-blur">
@@ -294,7 +309,7 @@
                   Ulangi Foto
                 </button>
               </div>
-              <img id="paketPreviewImg" alt="Preview Bukti" class="w-full rounded-xl border border-slate-700 object-contain bg-black" />
+              <img id="paketPreviewImg" alt="Preview Bukti" class="max-h-96 mx-auto rounded-xl border border-slate-700 object-contain bg-black" />
             </div>
           </div>
 
@@ -304,7 +319,7 @@
         </form>
       </div>
 
-      <!-- MENU C: FORM PIKET KELILING (MAX 12 FOTO + PROGRESS BAR) -->
+      <!-- MENU C: FORM PIKET KELILING (MAX 12 FOTO + ORIENTASI + PROGRESS BAR) -->
       <div id="panelPiketForm" class="hidden rounded-2xl border border-slate-800 bg-[#121826] p-4 sm:p-5">
         <div class="mb-3">
           <h3 class="text-sm sm:text-base font-bold text-white">C. Laporan Piket Keliling</h3>
@@ -327,15 +342,30 @@
               </button>
             </div>
 
+            <!-- Toggle Orientasi Piket Keliling (Default: Portrait) -->
+            <div class="flex items-center justify-between gap-2 rounded-xl border border-slate-800 bg-[#121826] px-3 py-2">
+              <span class="text-[11px] font-medium text-slate-300">Orientasi Foto Berikutnya:</span>
+              <div class="inline-flex rounded-lg bg-[#0b0f17] p-0.5 border border-slate-700">
+                <button type="button" id="piketOrientPortrait" onclick="setPiketOrientation('portrait')"
+                  class="rounded-md px-2.5 py-1 text-[11px] font-bold bg-emerald-500 text-slate-950 transition">
+                  Portrait
+                </button>
+                <button type="button" id="piketOrientLandscape" onclick="setPiketOrientation('landscape')"
+                  class="rounded-md px-2.5 py-1 text-[11px] font-semibold text-slate-400 hover:text-white transition">
+                  Landscape
+                </button>
+              </div>
+            </div>
+
             <div id="piketCameraStage" class="hidden space-y-2.5">
-              <div class="relative overflow-hidden rounded-xl border border-emerald-500/40 bg-black aspect-[4/3]">
+              <div id="piketCameraFrame" class="relative mx-auto overflow-hidden rounded-xl border border-emerald-500/40 bg-black aspect-[3/4] max-w-[280px] w-full transition-all">
                 <video id="piketCameraVideo" autoplay playsinline muted class="h-full w-full object-cover"></video>
-                <div class="absolute top-2.5 left-2.5 right-2.5 flex items-center justify-between">
-                  <span id="piketCameraLabel" class="rounded-lg bg-black/75 px-2.5 py-1 text-[11px] font-bold text-emerald-300 backdrop-blur">
-                    Kamera Piket Keliling
+                <div class="absolute top-2 left-2 right-2 flex items-center justify-between gap-1">
+                  <span id="piketCameraLabel" class="rounded-lg bg-black/75 px-2 py-1 text-[10px] font-bold text-emerald-300 backdrop-blur">
+                    Piket Keliling
                   </span>
-                  <button type="button" onclick="stopPiketCamera()" class="rounded-lg bg-rose-500/80 px-2.5 py-1 text-[11px] font-bold text-white">
-                    Selesai / Tutup
+                  <button type="button" onclick="stopPiketCamera()" class="rounded-lg bg-rose-500/80 px-2 py-1 text-[10px] font-bold text-white">
+                    Tutup
                   </button>
                 </div>
               </div>
@@ -582,7 +612,6 @@
           </div>
         </div>
 
-        <!-- Card Rekap per Kurir (Pickup & Retur) -->
         <div class="rounded-2xl border border-slate-800 bg-[#121826] p-4 sm:p-5 space-y-3">
           <div class="flex items-center justify-between">
             <h4 class="text-sm font-bold text-sky-300">Rekap per Kurir (Pickup &amp; Retur)</h4>
@@ -604,7 +633,6 @@
           </div>
         </div>
 
-        <!-- Card Rekap per Nama Sekuriti -->
         <div class="rounded-2xl border border-slate-800 bg-[#121826] p-4 sm:p-5 space-y-3">
           <h4 class="text-sm font-bold text-emerald-300">Rekap per Nama Sekuriti (Aktif di Periode Terpilih)</h4>
           <div id="rekapSecurityDetailList" class="space-y-3"></div>
@@ -683,7 +711,6 @@
         </button>
       </div>
 
-      <!-- Mode 1 Foto (Pickup / Retur) -->
       <div id="singlePhotoBox" class="space-y-3">
         <div class="overflow-hidden rounded-xl border border-slate-800 bg-black flex items-center justify-center min-h-[220px]">
           <img id="photoModalImg" onclick="openFullScreenPhoto(this.src)" alt="Bukti Foto"
@@ -699,7 +726,6 @@
         </div>
       </div>
 
-      <!-- Mode Slide / Geser Multi-Foto (Piket Keliling) -->
       <div id="slidePhotoBox" class="hidden space-y-3">
         <div id="slideViewport"
           ontouchstart="handleSlideTouchStart(event)"
@@ -827,6 +853,10 @@
     let securityHistoryCache = [];
     let forcePinChangeMode = false;
 
+    // Orientasi Foto (Default: 'portrait' untuk Retur & Piket Keliling)
+    let returOrientation = 'portrait'; // 'portrait' | 'landscape'
+    let piketOrientation = 'portrait'; // 'portrait' | 'landscape'
+
     // State Kamera Pickup / Retur
     let paketStream = null;
     let paketCameraStep = 0; // 1 = Armada / Retur, 2 = Selfie Pickup
@@ -887,6 +917,9 @@
       const todayIso = getLocalTodayIso();
       document.getElementById('rekapStartDate').value = todayIso;
       document.getElementById('rekapEndDate').value = todayIso;
+
+      applyReturOrientationUI();
+      applyPiketOrientationUI();
 
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved) {
@@ -1114,9 +1147,18 @@
           ? 'Ambil 1 foto bukti paket/dokumen retur tanpa selfie'
           : 'Jepret armada (kamera belakang), lalu selfie sekuriti';
 
+        document.getElementById('returOrientationBar').classList.toggle('hidden', !isRetur);
+        document.getElementById('returOrientationBar').classList.toggle('flex', isRetur);
         document.getElementById('pickupCameraControls').classList.toggle('hidden', isRetur);
         document.getElementById('returCameraControls').classList.toggle('hidden', !isRetur);
         document.getElementById('btnSubmitPaket').textContent = isRetur ? 'Kirim Laporan Retur' : 'Kirim Laporan Pickup';
+
+        if (isRetur) {
+          applyReturOrientationUI();
+        } else {
+          const frame = document.getElementById('paketCameraFrame');
+          frame.className = 'relative mx-auto overflow-hidden rounded-xl border border-sky-500/40 bg-black aspect-[4/3] w-full transition-all';
+        }
 
         document.getElementById('secHistoryTitle').textContent = isRetur
           ? 'Riwayat Laporan Retur Anda Hari Ini'
@@ -1125,6 +1167,7 @@
       } else {
         document.getElementById('panelPaketForm').classList.add('hidden');
         document.getElementById('panelPiketForm').classList.remove('hidden');
+        applyPiketOrientationUI();
         renderPiketThumbs();
 
         document.getElementById('secHistoryTitle').textContent = 'Riwayat Piket Keliling Anda Hari Ini';
@@ -1135,11 +1178,100 @@
     }
 
     // =====================================================
+    // ORIENTASI POTRAIT / LANDSCAPE (RETUR & PIKET KELILING)
+    // =====================================================
+    function setReturOrientation(orient) {
+      returOrientation = orient === 'landscape' ? 'landscape' : 'portrait';
+      applyReturOrientationUI();
+    }
+
+    function applyReturOrientationUI() {
+      const isLand = returOrientation === 'landscape';
+      const btnP = document.getElementById('returOrientPortrait');
+      const btnL = document.getElementById('returOrientLandscape');
+
+      btnP.className = !isLand
+        ? 'rounded-md px-2.5 py-1 text-[11px] font-bold bg-amber-500 text-slate-950 transition'
+        : 'rounded-md px-2.5 py-1 text-[11px] font-semibold text-slate-400 hover:text-white transition';
+      btnL.className = isLand
+        ? 'rounded-md px-2.5 py-1 text-[11px] font-bold bg-amber-500 text-slate-950 transition'
+        : 'rounded-md px-2.5 py-1 text-[11px] font-semibold text-slate-400 hover:text-white transition';
+
+      if (securityMenu === 'retur') {
+        const frame = document.getElementById('paketCameraFrame');
+        frame.className = isLand
+          ? 'relative mx-auto overflow-hidden rounded-xl border border-amber-500/40 bg-black aspect-[4/3] w-full transition-all'
+          : 'relative mx-auto overflow-hidden rounded-xl border border-amber-500/40 bg-black aspect-[3/4] max-w-[280px] w-full transition-all';
+      }
+    }
+
+    function setPiketOrientation(orient) {
+      piketOrientation = orient === 'landscape' ? 'landscape' : 'portrait';
+      applyPiketOrientationUI();
+    }
+
+    function applyPiketOrientationUI() {
+      const isLand = piketOrientation === 'landscape';
+      const btnP = document.getElementById('piketOrientPortrait');
+      const btnL = document.getElementById('piketOrientLandscape');
+
+      btnP.className = !isLand
+        ? 'rounded-md px-2.5 py-1 text-[11px] font-bold bg-emerald-500 text-slate-950 transition'
+        : 'rounded-md px-2.5 py-1 text-[11px] font-semibold text-slate-400 hover:text-white transition';
+      btnL.className = isLand
+        ? 'rounded-md px-2.5 py-1 text-[11px] font-bold bg-emerald-500 text-slate-950 transition'
+        : 'rounded-md px-2.5 py-1 text-[11px] font-semibold text-slate-400 hover:text-white transition';
+
+      const frame = document.getElementById('piketCameraFrame');
+      frame.className = isLand
+        ? 'relative mx-auto overflow-hidden rounded-xl border border-emerald-500/40 bg-black aspect-[4/3] w-full transition-all'
+        : 'relative mx-auto overflow-hidden rounded-xl border border-emerald-500/40 bg-black aspect-[3/4] max-w-[280px] w-full transition-all';
+    }
+
+    function renderOrientedPhotoDataUrl(sourceCanvas, orientation, maxLongSide = 1080, quality = 0.76) {
+      const isLand = orientation === 'landscape';
+      const targetRatio = isLand ? (4 / 3) : (3 / 4);
+
+      const sW = sourceCanvas.width;
+      const sH = sourceCanvas.height;
+      const sRatio = sW / sH;
+
+      let sx = 0, sy = 0, sw = sW, sh = sH;
+      if (sRatio > targetRatio) {
+        sw = sH * targetRatio;
+        sx = (sW - sw) / 2;
+      } else {
+        sh = sW / targetRatio;
+        sy = (sH - sh) / 2;
+      }
+
+      let outW, outH;
+      if (isLand) {
+        outW = maxLongSide;
+        outH = Math.round(maxLongSide * (3 / 4));
+      } else {
+        outH = maxLongSide;
+        outW = Math.round(maxLongSide * (3 / 4));
+      }
+
+      const out = document.createElement('canvas');
+      out.width = outW;
+      out.height = outH;
+      const ctx = out.getContext('2d');
+      ctx.drawImage(sourceCanvas, sx, sy, sw, sh, 0, 0, outW, outH);
+      return out.toDataURL('image/jpeg', quality);
+    }
+
+    // =====================================================
     // KAMERA PICKUP (2 FOTO STITCH 70:30) & RETUR (1 FOTO)
     // =====================================================
     async function startPaketCamera(step) {
       stopPaketCamera();
       paketCameraStep = step;
+
+      if (securityMenu === 'retur') {
+        applyReturOrientationUI();
+      }
 
       const stage = document.getElementById('paketCameraStage');
       const video = document.getElementById('paketCameraVideo');
@@ -1147,7 +1279,7 @@
 
       const isFront = (securityMenu === 'pickup' && step === 2);
       label.textContent = securityMenu === 'retur'
-        ? 'Foto Bukti Retur'
+        ? `Foto Retur (${returOrientation.toUpperCase()})`
         : (isFront ? 'Langkah 2: Selfie Sekuriti (Depan)' : 'Langkah 1: Foto Armada (Belakang)');
 
       video.classList.toggle('mirror-front', isFront);
@@ -1199,7 +1331,11 @@
 
       if (securityMenu === 'retur') {
         stopPaketCamera();
-        buildSingleReturCanvas(snap);
+        paketFinalBase64 = renderOrientedPhotoDataUrl(snap, returOrientation, 1080, 0.78);
+        document.getElementById('paketPreviewLabel').textContent =
+          `✓ Foto Bukti Retur (${returOrientation === 'landscape' ? 'Landscape' : 'Portrait'}) Siap`;
+        document.getElementById('paketPreviewImg').src = paketFinalBase64;
+        document.getElementById('paketPreviewBox').classList.remove('hidden');
         updatePaketBadge('1/1 Foto Retur');
       } else {
         if (paketCameraStep === 1) {
@@ -1311,24 +1447,6 @@
       updatePaketBadge('2/2 Foto Siap');
     }
 
-    function buildSingleReturCanvas(snapCanvas) {
-      const targetW = 1080;
-      const scale = Math.min(1, targetW / snapCanvas.width);
-      const w = Math.round(snapCanvas.width * scale);
-      const h = Math.round(snapCanvas.height * scale);
-
-      const out = document.createElement('canvas');
-      out.width = w;
-      out.height = h;
-      const ctx = out.getContext('2d');
-      ctx.drawImage(snapCanvas, 0, 0, w, h);
-
-      paketFinalBase64 = out.toDataURL('image/jpeg', 0.78);
-      document.getElementById('paketPreviewLabel').textContent = '✓ Foto Bukti Retur Siap';
-      document.getElementById('paketPreviewImg').src = paketFinalBase64;
-      document.getElementById('paketPreviewBox').classList.remove('hidden');
-    }
-
     function resetPaketPhotos() {
       stopPaketCamera();
       rearPhotoCanvas = null;
@@ -1347,6 +1465,7 @@
         return showAlert(`Jatah maksimal ${MAX_PIKET_PHOTOS} foto Piket Keliling sudah tercapai.`, 'info');
       }
       stopPiketCamera();
+      applyPiketOrientationUI();
       document.getElementById('piketCameraStage').classList.remove('hidden');
       updatePiketQuotaUI();
 
@@ -1388,18 +1507,12 @@
         return showAlert('Kamera belum siap, tunggu sebentar.', 'error');
       }
 
-      const maxW = 1080;
-      const scale = Math.min(1, maxW / video.videoWidth);
-      const w = Math.round(video.videoWidth * scale);
-      const h = Math.round(video.videoHeight * scale);
+      const snap = document.createElement('canvas');
+      snap.width = video.videoWidth;
+      snap.height = video.videoHeight;
+      snap.getContext('2d').drawImage(video, 0, 0, snap.width, snap.height);
 
-      const canvas = document.createElement('canvas');
-      canvas.width = w;
-      canvas.height = h;
-      const ctx = canvas.getContext('2d');
-      ctx.drawImage(video, 0, 0, w, h);
-
-      const b64 = canvas.toDataURL('image/jpeg', 0.74);
+      const b64 = renderOrientedPhotoDataUrl(snap, piketOrientation, 1080, 0.74);
       piketPhotosBase64.push(b64);
       renderPiketThumbs();
 
@@ -1427,7 +1540,7 @@
         `Terambil: ${count} / ${MAX_PIKET_PHOTOS} foto • Sisa jatah: ${remaining} foto`;
 
       document.getElementById('piketCameraLabel').textContent =
-        `Piket Keliling (${count}/${MAX_PIKET_PHOTOS} • Sisa ${remaining})`;
+        `Piket (${count}/${MAX_PIKET_PHOTOS}) • Sisa ${remaining}`;
 
       const btnOpen = document.getElementById('btnOpenPiketCamera');
       btnOpen.disabled = remaining === 0;
@@ -2255,7 +2368,6 @@
       const rangeRetur = adminCache.retur_logs.filter((r) => isDateInRange(r.dateStr, startDate, endDate));
       const rangePiket = adminCache.piket_logs.filter((r) => isDateInRange(r.dateStr, startDate, endDate));
 
-      // 1. Rekap per Kurir (Pickup & Retur)
       const kurirMap = {};
       const ensureKurir = (name) => {
         const k = name || 'Tanpa Kurir';
@@ -2294,7 +2406,6 @@
         `).join('');
       }
 
-      // 2. Rekap per Nama Sekuriti (Hanya yang punya aktivitas di periode terpilih)
       const secMap = {};
       const ensureSec = (name) => {
         const n = name || 'Petugas';
