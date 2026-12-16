@@ -52,7 +52,7 @@
           class="h-8 w-8 sm:h-9 sm:w-9 rounded-lg border border-sky-500/30 object-cover bg-slate-900" />
         <div>
           <h1 class="text-sm sm:text-base font-bold tracking-tight text-white leading-tight">Lapor Pak SCRMS</h1>
-          <p id="navSubtitle" class="text-[11px] sm:text-xs text-slate-400">Sistem Pelaporan Pickup Kurir</p>
+          <p id="navSubtitle" class="text-[11px] sm:text-xs text-slate-400">Sistem Pelaporan Pos &amp; Piket</p>
         </div>
       </div>
 
@@ -160,11 +160,12 @@
     </section>
 
     <!-- ===================================================== -->
-    <!-- VIEW 2: HALAMAN LAPORAN SEKURITI (MOBILE-FIRST)        -->
+    <!-- VIEW 2: HALAMAN SEKURITI (3 PILIHAN MENU A, B, C)      -->
     <!-- ===================================================== -->
     <section id="viewSecurity" class="hidden mx-auto max-w-xl space-y-4">
-      <div class="rounded-2xl border border-slate-800 bg-[#121826] p-4 sm:p-5">
-        <div class="flex items-center justify-between gap-2 border-b border-slate-800 pb-3 mb-4">
+      <!-- Header Petugas & Switcher 3 Menu -->
+      <div class="rounded-2xl border border-slate-800 bg-[#121826] p-4 space-y-3.5">
+        <div class="flex items-center justify-between gap-2 border-b border-slate-800 pb-3">
           <div>
             <p class="text-[11px] text-slate-400">Petugas Bertugas</p>
             <h2 id="secGreeting" class="text-base sm:text-lg font-bold text-white">-</h2>
@@ -174,7 +175,43 @@
           </span>
         </div>
 
-        <form id="formLaporan" onsubmit="submitLaporan(event)" class="space-y-4">
+        <div>
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-2">Pilih Jenis Laporan</p>
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" id="menuBtnPickup" onclick="switchSecurityMenu('pickup')"
+              class="rounded-xl border border-sky-400 bg-sky-500/15 p-2.5 text-left transition active:scale-[0.98]">
+              <span class="block text-[10px] font-bold text-sky-400">OPSI A</span>
+              <span class="block text-xs font-bold text-white mt-0.5">Laporan Pickup</span>
+              <span class="block text-[10px] text-slate-400 mt-0.5">2x Foto + Kurir</span>
+            </button>
+
+            <button type="button" id="menuBtnRetur" onclick="switchSecurityMenu('retur')"
+              class="rounded-xl border border-slate-700 bg-[#0b0f17] p-2.5 text-left transition active:scale-[0.98]">
+              <span class="block text-[10px] font-bold text-amber-400">OPSI B</span>
+              <span class="block text-xs font-bold text-white mt-0.5">Laporan Retur</span>
+              <span class="block text-[10px] text-slate-400 mt-0.5">1 Foto + Kurir</span>
+            </button>
+
+            <button type="button" id="menuBtnPiket" onclick="switchSecurityMenu('piket')"
+              class="rounded-xl border border-slate-700 bg-[#0b0f17] p-2.5 text-left transition active:scale-[0.98]">
+              <span class="block text-[10px] font-bold text-emerald-400">OPSI C</span>
+              <span class="block text-xs font-bold text-white mt-0.5">Piket Keliling</span>
+              <span class="block text-[10px] text-slate-400 mt-0.5">Max 12 Foto</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- --------------------------------------------------- -->
+      <!-- MENU A & B: FORM PICKUP / RETUR (PAKET + KURIR)     -->
+      <!-- --------------------------------------------------- -->
+      <div id="panelPaketForm" class="rounded-2xl border border-slate-800 bg-[#121826] p-4 sm:p-5">
+        <div class="mb-3">
+          <h3 id="paketFormTitle" class="text-sm sm:text-base font-bold text-white">A. Laporan Pickup</h3>
+          <p id="paketFormDesc" class="text-xs text-slate-400">Dokumentasi armada (kamera belakang) + selfie sekuriti</p>
+        </div>
+
+        <form id="formPaketLaporan" onsubmit="submitPaketLaporan(event)" class="space-y-4">
           <!-- 1. Pilih Kurir -->
           <div>
             <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">
@@ -192,88 +229,169 @@
               <label for="noPolInput" class="block text-xs font-semibold text-slate-300 mb-1.5">
                 2a. No. Pol / Kendaraan <span class="text-[11px] font-normal text-slate-500">(Opsional)</span>
               </label>
-              <input id="noPolInput" type="text" oninput="refreshStitchedPreviewIfReady()" placeholder="Contoh: D 8821 XY"
+              <input id="noPolInput" type="text" oninput="refreshPaketPreviewIfReady()" placeholder="Contoh: D 8821 XY"
                 class="w-full rounded-xl border border-slate-700 bg-[#0b0f17] px-3.5 py-3 text-sm text-white uppercase placeholder:normal-case placeholder:text-slate-500 focus:border-sky-400 focus:outline-none" />
             </div>
 
             <div>
               <label for="jumlahPaketInput" class="block text-xs font-semibold text-slate-300 mb-1.5">
-                2b. Berapa Paket Dibawa <span class="text-[11px] font-normal text-slate-500">(Opsional)</span>
+                2b. Berapa Paket <span class="text-[11px] font-normal text-slate-500">(Opsional)</span>
               </label>
-              <input id="jumlahPaketInput" type="number" min="0" step="1" inputmode="numeric" oninput="refreshStitchedPreviewIfReady()" placeholder="Contoh: 25"
+              <input id="jumlahPaketInput" type="number" min="0" step="1" inputmode="numeric" oninput="refreshPaketPreviewIfReady()" placeholder="Contoh: 25"
                 class="w-full rounded-xl border border-slate-700 bg-[#0b0f17] px-3.5 py-3 text-sm text-white placeholder:text-slate-500 focus:border-sky-400 focus:outline-none" />
             </div>
           </div>
 
-          <!-- 3. Modul Kamera 2-Langkah (Armada Belakang + Selfie Sekuriti) -->
+          <!-- 3. Kamera Pickup (2 Langkah) / Retur (1 Langkah) -->
           <div class="rounded-2xl border border-slate-800 bg-[#0b0f17] p-3.5 space-y-3">
             <div class="flex items-center justify-between">
               <div>
-                <p class="text-xs font-semibold uppercase tracking-wider text-slate-200">
+                <p id="paketPhotoHeading" class="text-xs font-semibold uppercase tracking-wider text-slate-200">
                   3. Dokumentasi Foto (2 Langkah) <span class="text-rose-400">*</span>
                 </p>
-                <p class="text-[11px] text-slate-400">Jepret armada (kamera belakang), lalu selfie sekuriti</p>
+                <p id="paketPhotoSub" class="text-[11px] text-slate-400">Jepret armada (kamera belakang), lalu selfie sekuriti</p>
               </div>
-              <span id="photoStepBadge" class="rounded-full bg-slate-800 px-2.5 py-0.5 text-[11px] font-medium text-slate-300">
-                0/2 Foto
+              <span id="paketPhotoBadge" class="rounded-full bg-amber-500/20 border border-amber-500/40 px-2.5 py-0.5 text-[11px] font-semibold text-amber-300">
+                Belum ada foto
               </span>
             </div>
 
-            <div id="cameraStage" class="hidden space-y-2.5">
+            <div id="paketCameraStage" class="hidden space-y-2.5">
               <div class="relative overflow-hidden rounded-xl border border-sky-500/40 bg-black aspect-[4/3]">
-                <video id="cameraVideo" autoplay playsinline muted class="h-full w-full object-cover"></video>
+                <video id="paketCameraVideo" autoplay playsinline muted class="h-full w-full object-cover"></video>
                 <div class="absolute top-2.5 left-2.5 right-2.5 flex items-center justify-between">
-                  <span id="cameraModeLabel" class="rounded-lg bg-black/75 px-2.5 py-1 text-[11px] font-bold text-sky-300 backdrop-blur">
-                    Langkah 1: Foto Armada (Belakang)
+                  <span id="paketCameraModeLabel" class="rounded-lg bg-black/75 px-2.5 py-1 text-[11px] font-bold text-sky-300 backdrop-blur">
+                    Foto Bukti
                   </span>
-                  <button type="button" onclick="stopCamera()" class="rounded-lg bg-rose-500/80 px-2.5 py-1 text-[11px] font-bold text-white">
+                  <button type="button" onclick="stopPaketCamera()" class="rounded-lg bg-rose-500/80 px-2.5 py-1 text-[11px] font-bold text-white">
                     Tutup
                   </button>
                 </div>
               </div>
 
-              <button type="button" onclick="captureCurrentStep()"
+              <button type="button" onclick="capturePaketStep()"
                 class="w-full rounded-xl bg-emerald-500 py-3 text-sm font-bold text-slate-950 hover:bg-emerald-400 active:scale-[0.99] transition">
                 📸 Jepret Sekarang
               </button>
             </div>
 
-            <div id="cameraControls" class="grid grid-cols-2 gap-2">
-              <button type="button" onclick="startCameraStep(1)"
+            <!-- Kontrol Tombol Mode Pickup (2 tombol) -->
+            <div id="pickupCameraControls" class="grid grid-cols-2 gap-2">
+              <button type="button" onclick="startPaketCamera(1)"
                 class="rounded-xl border border-sky-500/40 bg-sky-500/10 px-3 py-2.5 text-xs font-semibold text-sky-300 hover:bg-sky-500/20 transition">
                 📷 1. Foto Armada
               </button>
-              <button type="button" id="btnStartStep2" onclick="startCameraStep(2)"
+              <button type="button" onclick="startPaketCamera(2)"
                 class="rounded-xl border border-slate-700 bg-slate-800/80 px-3 py-2.5 text-xs font-semibold text-slate-200 hover:bg-slate-700 transition">
                 🤳 2. Selfie Sekuriti
               </button>
             </div>
 
-            <div id="stitchedPreviewBox" class="hidden space-y-2 pt-1">
+            <!-- Kontrol Tombol Mode Retur (1 tombol tanpa selfie) -->
+            <div id="returCameraControls" class="hidden">
+              <button type="button" onclick="startPaketCamera(1)"
+                class="w-full rounded-xl border border-amber-500/40 bg-amber-500/10 px-3 py-2.5 text-xs font-semibold text-amber-300 hover:bg-amber-500/20 transition">
+                📷 Ambil Foto Bukti Retur (Tanpa Selfie)
+              </button>
+            </div>
+
+            <!-- Preview Hasil Foto -->
+            <div id="paketPreviewBox" class="hidden space-y-2 pt-1">
               <div class="flex items-center justify-between">
-                <span class="text-[11px] font-semibold text-emerald-300">✓ Hasil Gabungan Armada (70%) + Sekuriti (30%)</span>
-                <button type="button" onclick="resetCapturedPhotos()" class="text-[11px] text-rose-400 hover:underline">
-                  Ulangi Semua Foto
+                <span id="paketPreviewLabel" class="text-[11px] font-semibold text-emerald-300">✓ Siap Diunggah</span>
+                <button type="button" onclick="resetPaketPhotos()" class="text-[11px] text-rose-400 hover:underline">
+                  Ulangi Foto
                 </button>
               </div>
-              <img id="stitchedPreviewImg" alt="Preview Kolase" class="w-full rounded-xl border border-slate-700 object-contain bg-black" />
+              <img id="paketPreviewImg" alt="Preview Bukti" class="w-full rounded-xl border border-slate-700 object-contain bg-black" />
             </div>
           </div>
 
-          <button id="btnSubmitLaporan" type="submit" class="w-full rounded-xl bg-sky-500 py-3.5 text-sm font-bold text-slate-950 hover:bg-sky-400 active:scale-[0.99] transition disabled:opacity-50">
-            Kirim Laporan &amp; Upload Foto
+          <button id="btnSubmitPaket" type="submit" class="w-full rounded-xl bg-sky-500 py-3.5 text-sm font-bold text-slate-950 hover:bg-sky-400 active:scale-[0.99] transition disabled:opacity-50">
+            Kirim Laporan Pickup
           </button>
         </form>
       </div>
 
-      <!-- Card Riwayat Laporan Hari Ini -->
+      <!-- --------------------------------------------------- -->
+      <!-- MENU C: FORM PIKET KELILING (MAX 12 FOTO + KET)    -->
+      <!-- --------------------------------------------------- -->
+      <div id="panelPiketForm" class="hidden rounded-2xl border border-slate-800 bg-[#121826] p-4 sm:p-5">
+        <div class="mb-3">
+          <h3 class="text-sm sm:text-base font-bold text-white">C. Laporan Piket Keliling</h3>
+          <p class="text-xs text-slate-400">Jepret kondisi ruangan kantor bertahap (maksimal 12 foto), lalu isi keterangan &amp; kirim</p>
+        </div>
+
+        <form id="formPiketLaporan" onsubmit="submitPiketLaporan(event)" class="space-y-4">
+          <!-- Indikator Jatah Foto (Max 12) -->
+          <div class="rounded-2xl border border-slate-800 bg-[#0b0f17] p-3.5 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <p class="text-xs font-semibold uppercase tracking-wider text-slate-200">
+                  1. Foto Suasana Ruangan (Max 12 Foto) <span class="text-rose-400">*</span>
+                </p>
+                <p id="piketQuotaInfo" class="text-[11px] text-emerald-300 font-medium mt-0.5">
+                  Terambil: 0 / 12 foto • Sisa jatah: 12 foto
+                </p>
+              </div>
+              <button type="button" onclick="clearAllPiketPhotos()" class="text-[11px] text-rose-400 hover:underline">
+                Reset Semua
+              </button>
+            </div>
+
+            <!-- Live Camera Piket -->
+            <div id="piketCameraStage" class="hidden space-y-2.5">
+              <div class="relative overflow-hidden rounded-xl border border-emerald-500/40 bg-black aspect-[4/3]">
+                <video id="piketCameraVideo" autoplay playsinline muted class="h-full w-full object-cover"></video>
+                <div class="absolute top-2.5 left-2.5 right-2.5 flex items-center justify-between">
+                  <span id="piketCameraLabel" class="rounded-lg bg-black/75 px-2.5 py-1 text-[11px] font-bold text-emerald-300 backdrop-blur">
+                    Kamera Piket Keliling
+                  </span>
+                  <button type="button" onclick="stopPiketCamera()" class="rounded-lg bg-rose-500/80 px-2.5 py-1 text-[11px] font-bold text-white">
+                    Selesai / Tutup
+                  </button>
+                </div>
+              </div>
+
+              <button type="button" id="btnCapturePiket" onclick="capturePiketPhoto()"
+                class="w-full rounded-xl bg-emerald-500 py-3 text-sm font-bold text-slate-950 hover:bg-emerald-400 active:scale-[0.99] transition">
+                📸 Jepret Foto Ruangan
+              </button>
+            </div>
+
+            <button type="button" id="btnOpenPiketCamera" onclick="startPiketCamera()"
+              class="w-full rounded-xl border border-emerald-500/40 bg-emerald-500/10 py-3 text-xs font-bold text-emerald-300 hover:bg-emerald-500/20 transition">
+              📷 + Ambil Foto Ruangan (Sisa 12 Foto)
+            </button>
+
+            <!-- Daftar Thumbnail Foto Piket -->
+            <div id="piketThumbGrid" class="grid grid-cols-3 sm:grid-cols-4 gap-2 pt-1"></div>
+          </div>
+
+          <!-- Keterangan Piket Keliling -->
+          <div>
+            <label for="piketKeteranganInput" class="block text-xs font-semibold text-slate-300 mb-1.5">
+              2. Keterangan Laporan Piket Keliling
+            </label>
+            <textarea id="piketKeteranganInput" rows="3" placeholder="Contoh: Ruang produksi, gudang, dan lobi aman, lampu & AC mati sesuai SOP..."
+              class="w-full rounded-xl border border-slate-700 bg-[#0b0f17] px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-emerald-400 focus:outline-none"></textarea>
+            <p class="text-[11px] text-slate-500 mt-1">Otomatis diawali penulisan <span class="text-slate-300">Piket Keliling</span> saat disimpan.</p>
+          </div>
+
+          <button id="btnSubmitPiket" type="submit" class="w-full rounded-xl bg-emerald-500 py-3.5 text-sm font-bold text-slate-950 hover:bg-emerald-400 active:scale-[0.99] transition disabled:opacity-50">
+            Kirim Laporan Piket Keliling
+          </button>
+        </form>
+      </div>
+
+      <!-- Card Riwayat Hari Ini (Menyesuaikan Menu Aktif A / B / C) -->
       <div class="rounded-2xl border border-slate-800 bg-[#121826] p-4 sm:p-5">
         <div class="flex items-center justify-between mb-3">
           <div>
-            <h3 class="text-sm font-bold text-white">Riwayat Laporan Anda Hari Ini</h3>
-            <p class="text-[11px] text-slate-400">Lihat foto bukti atau edit jumlah paket</p>
+            <h3 id="secHistoryTitle" class="text-sm font-bold text-white">Riwayat Laporan Pickup Hari Ini</h3>
+            <p id="secHistorySub" class="text-[11px] text-slate-400">Lihat foto bukti atau edit jumlah paket</p>
           </div>
-          <button type="button" onclick="loadSecurityLogs()" class="rounded-lg border border-slate-700 bg-[#0b0f17] px-2.5 py-1.5 text-xs font-medium text-sky-400 hover:bg-slate-800 transition">
+          <button type="button" onclick="loadCurrentSecurityHistory()" class="rounded-lg border border-slate-700 bg-[#0b0f17] px-2.5 py-1.5 text-xs font-medium text-sky-400 hover:bg-slate-800 transition">
             Refresh
           </button>
         </div>
@@ -285,37 +403,47 @@
     </section>
 
     <!-- ===================================================== -->
-    <!-- VIEW 3: HALAMAN ADMIN (RESPONSIF LAPTOP & PONSEL)       -->
+    <!-- VIEW 3: HALAMAN ADMIN (TAB TERPISAH + REKAP HARIAN)    -->
     <!-- ===================================================== -->
     <section id="viewAdmin" class="hidden space-y-5">
-      <div class="flex flex-wrap items-center justify-between gap-3">
-        <div class="inline-flex rounded-xl bg-[#121826] p-1 border border-slate-800">
-          <button id="btnTabDashboard" onclick="switchAdminTab('dashboard')" class="rounded-lg px-4 py-2 text-xs font-bold bg-sky-500 text-slate-950 transition">
-            Dashboard Laporan
+      <div class="flex flex-wrap items-center justify-between gap-2.5">
+        <div class="flex flex-wrap gap-1.5 rounded-xl bg-[#121826] p-1 border border-slate-800">
+          <button id="adminTabPickup" onclick="switchAdminTab('pickup')" class="rounded-lg px-3.5 py-2 text-xs font-bold bg-sky-500 text-slate-950 transition">
+            Laporan Pickup
           </button>
-          <button id="btnTabSetting" onclick="switchAdminTab('setting')" class="rounded-lg px-4 py-2 text-xs font-bold text-slate-400 hover:text-white transition">
-            Setting (User &amp; Kurir)
+          <button id="adminTabRetur" onclick="switchAdminTab('retur')" class="rounded-lg px-3.5 py-2 text-xs font-bold text-slate-400 hover:text-white transition">
+            Laporan Retur
+          </button>
+          <button id="adminTabPiket" onclick="switchAdminTab('piket')" class="rounded-lg px-3.5 py-2 text-xs font-bold text-slate-400 hover:text-white transition">
+            Piket Keliling
+          </button>
+          <button id="adminTabRekap" onclick="switchAdminTab('rekap')" class="rounded-lg px-3.5 py-2 text-xs font-bold text-slate-400 hover:text-white transition">
+            Rekap Harian
+          </button>
+          <button id="adminTabSetting" onclick="switchAdminTab('setting')" class="rounded-lg px-3.5 py-2 text-xs font-bold text-slate-400 hover:text-white transition">
+            Setting
           </button>
         </div>
+
         <button onclick="loadAdminData()" class="rounded-xl border border-slate-700 bg-[#121826] px-3.5 py-2 text-xs font-semibold text-sky-400 hover:bg-slate-800 transition">
           ↻ Sinkronkan Data
         </button>
       </div>
 
-      <!-- SUB-TAB A: DASHBOARD LAPORAN -->
-      <div id="adminDashboardTab" class="space-y-5">
+      <!-- SUB-TAB 1: LAPORAN PICKUP -->
+      <div id="adminPanelPickup" class="space-y-5">
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
           <div class="rounded-2xl border border-slate-800 bg-[#121826] p-4">
-            <p class="text-xs text-slate-400">Laporan Hari Ini</p>
-            <p id="statTodayCount" class="mt-1 text-2xl font-bold text-white">0</p>
+            <p class="text-xs text-slate-400">Pickup Hari Ini</p>
+            <p id="statPickupToday" class="mt-1 text-2xl font-bold text-white">0</p>
           </div>
           <div class="rounded-2xl border border-slate-800 bg-[#121826] p-4">
-            <p class="text-xs text-slate-400">Total Seluruh Log</p>
-            <p id="statTotalCount" class="mt-1 text-2xl font-bold text-sky-400">0</p>
+            <p class="text-xs text-slate-400">Total Log Pickup</p>
+            <p id="statPickupTotal" class="mt-1 text-2xl font-bold text-sky-400">0</p>
           </div>
           <div class="rounded-2xl border border-slate-800 bg-[#121826] p-4">
-            <p class="text-xs text-slate-400">Laporan Diedit Paketnya</p>
-            <p id="statEditedCount" class="mt-1 text-2xl font-bold text-amber-300">0</p>
+            <p class="text-xs text-slate-400">Pickup Diedit Paketnya</p>
+            <p id="statPickupEdited" class="mt-1 text-2xl font-bold text-amber-300">0</p>
           </div>
           <div class="rounded-2xl border border-slate-800 bg-[#121826] p-4">
             <p class="text-xs text-slate-400">Sekuriti Aktif</p>
@@ -324,22 +452,18 @@
         </div>
 
         <div class="rounded-2xl border border-slate-800 bg-[#121826] p-4 grid grid-cols-1 md:grid-cols-3 gap-3">
-          <input id="filterSearch" oninput="renderAdminLogs()" type="text" placeholder="Cari nama sekuriti / no pol / ID..."
+          <input id="filterPickupSearch" oninput="renderAdminPickup()" type="text" placeholder="Cari sekuriti / no pol / ID..."
             class="rounded-xl border border-slate-700 bg-[#0b0f17] px-3 py-2 text-xs text-white focus:border-sky-400 focus:outline-none" />
-          <select id="filterKurir" onchange="renderAdminLogs()"
+          <select id="filterPickupKurir" onchange="renderAdminPickup()"
             class="rounded-xl border border-slate-700 bg-[#0b0f17] px-3 py-2 text-xs text-white focus:border-sky-400 focus:outline-none">
             <option value="">Semua Kurir</option>
           </select>
-          <input id="filterDate" onchange="renderAdminLogs()" type="date"
+          <input id="filterPickupDate" onchange="renderAdminPickup()" type="date"
             class="rounded-xl border border-slate-700 bg-[#0b0f17] px-3 py-2 text-xs text-white focus:border-sky-400 focus:outline-none" />
         </div>
 
-        <!-- Mode Ponsel (Portrait): Card List -->
-        <div id="adminLogsMobileCards" class="space-y-2.5 md:hidden">
-          <p class="py-5 text-center text-xs text-slate-400">Memuat laporan...</p>
-        </div>
+        <div id="adminPickupMobile" class="space-y-2.5 md:hidden"></div>
 
-        <!-- Mode Laptop / Layar Lebar: Tabel Luas -->
         <div class="hidden md:block rounded-2xl border border-slate-800 bg-[#121826] p-4 overflow-x-auto">
           <table class="w-full text-left text-xs">
             <thead class="border-b border-slate-800 text-slate-400">
@@ -354,15 +478,139 @@
                 <th class="py-2.5">Foto Bukti</th>
               </tr>
             </thead>
-            <tbody id="adminLogsBody" class="divide-y divide-slate-800/70 text-slate-200">
-              <tr><td colspan="8" class="py-5 text-center text-slate-400">Memuat laporan...</td></tr>
-            </tbody>
+            <tbody id="adminPickupBody" class="divide-y divide-slate-800/70 text-slate-200"></tbody>
           </table>
         </div>
       </div>
 
-      <!-- SUB-TAB B: SETTING (USER & KURIR) -->
-      <div id="adminSettingTab" class="hidden space-y-6">
+      <!-- SUB-TAB 2: LAPORAN RETUR -->
+      <div id="adminPanelRetur" class="hidden space-y-5">
+        <div class="grid grid-cols-2 lg:grid-cols-3 gap-3">
+          <div class="rounded-2xl border border-slate-800 bg-[#121826] p-4">
+            <p class="text-xs text-slate-400">Retur Hari Ini</p>
+            <p id="statReturToday" class="mt-1 text-2xl font-bold text-white">0</p>
+          </div>
+          <div class="rounded-2xl border border-slate-800 bg-[#121826] p-4">
+            <p class="text-xs text-slate-400">Total Log Retur</p>
+            <p id="statReturTotal" class="mt-1 text-2xl font-bold text-amber-300">0</p>
+          </div>
+          <div class="rounded-2xl border border-slate-800 bg-[#121826] p-4 col-span-2 lg:col-span-1">
+            <p class="text-xs text-slate-400">Retur Diedit Paketnya</p>
+            <p id="statReturEdited" class="mt-1 text-2xl font-bold text-sky-400">0</p>
+          </div>
+        </div>
+
+        <div class="rounded-2xl border border-slate-800 bg-[#121826] p-4 grid grid-cols-1 md:grid-cols-3 gap-3">
+          <input id="filterReturSearch" oninput="renderAdminRetur()" type="text" placeholder="Cari sekuriti / no pol / ID..."
+            class="rounded-xl border border-slate-700 bg-[#0b0f17] px-3 py-2 text-xs text-white focus:border-sky-400 focus:outline-none" />
+          <select id="filterReturKurir" onchange="renderAdminRetur()"
+            class="rounded-xl border border-slate-700 bg-[#0b0f17] px-3 py-2 text-xs text-white focus:border-sky-400 focus:outline-none">
+            <option value="">Semua Kurir</option>
+          </select>
+          <input id="filterReturDate" onchange="renderAdminRetur()" type="date"
+            class="rounded-xl border border-slate-700 bg-[#0b0f17] px-3 py-2 text-xs text-white focus:border-sky-400 focus:outline-none" />
+        </div>
+
+        <div id="adminReturMobile" class="space-y-2.5 md:hidden"></div>
+
+        <div class="hidden md:block rounded-2xl border border-slate-800 bg-[#121826] p-4 overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead class="border-b border-slate-800 text-slate-400">
+              <tr>
+                <th class="py-2.5 pr-3">ID Retur</th>
+                <th class="py-2.5 pr-3">Waktu</th>
+                <th class="py-2.5 pr-3">Sekuriti</th>
+                <th class="py-2.5 pr-3">Kurir</th>
+                <th class="py-2.5 pr-3">No. Pol</th>
+                <th class="py-2.5 pr-3">Jumlah Paket</th>
+                <th class="py-2.5 pr-3">Edit Paket</th>
+                <th class="py-2.5">Foto Bukti</th>
+              </tr>
+            </thead>
+            <tbody id="adminReturBody" class="divide-y divide-slate-800/70 text-slate-200"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- SUB-TAB 3: LAPORAN PIKET KELILING -->
+      <div id="adminPanelPiket" class="hidden space-y-5">
+        <div class="grid grid-cols-2 gap-3">
+          <div class="rounded-2xl border border-slate-800 bg-[#121826] p-4">
+            <p class="text-xs text-slate-400">Piket Keliling Hari Ini</p>
+            <p id="statPiketToday" class="mt-1 text-2xl font-bold text-white">0</p>
+          </div>
+          <div class="rounded-2xl border border-slate-800 bg-[#121826] p-4">
+            <p class="text-xs text-slate-400">Total Laporan Piket Keliling</p>
+            <p id="statPiketTotal" class="mt-1 text-2xl font-bold text-emerald-400">0</p>
+          </div>
+        </div>
+
+        <div class="rounded-2xl border border-slate-800 bg-[#121826] p-4 grid grid-cols-1 md:grid-cols-2 gap-3">
+          <input id="filterPiketSearch" oninput="renderAdminPiket()" type="text" placeholder="Cari nama sekuriti / keterangan / ID..."
+            class="rounded-xl border border-slate-700 bg-[#0b0f17] px-3 py-2 text-xs text-white focus:border-sky-400 focus:outline-none" />
+          <input id="filterPiketDate" onchange="renderAdminPiket()" type="date"
+            class="rounded-xl border border-slate-700 bg-[#0b0f17] px-3 py-2 text-xs text-white focus:border-sky-400 focus:outline-none" />
+        </div>
+
+        <div id="adminPiketList" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+      </div>
+
+      <!-- SUB-TAB 4: REKAP HARIAN (PER KURIR & PER SEKURITI) -->
+      <div id="adminPanelRekap" class="hidden space-y-5">
+        <div class="rounded-2xl border border-slate-800 bg-[#121826] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h3 class="text-sm font-bold text-white">Laporan Rekapitulasi Harian</h3>
+            <p class="text-xs text-slate-400">Ringkasan total frekuensi &amp; jumlah paket per kurir serta aktivitas per sekuriti</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <label for="rekapDateInput" class="text-xs text-slate-300">Tanggal:</label>
+            <input id="rekapDateInput" onchange="renderAdminRekap()" type="date"
+              class="rounded-xl border border-slate-700 bg-[#0b0f17] px-3 py-2 text-xs text-white focus:border-sky-400 focus:outline-none" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <!-- Rekap per Kurir -->
+          <div class="rounded-2xl border border-slate-800 bg-[#121826] p-4 sm:p-5 space-y-3">
+            <h4 class="text-sm font-bold text-sky-300">Rekap per Kurir (Pickup &amp; Retur)</h4>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-xs">
+                <thead class="border-b border-slate-800 text-slate-400">
+                  <tr>
+                    <th class="py-2 pr-2">Kurir</th>
+                    <th class="py-2 pr-2 text-right">Kali Pickup</th>
+                    <th class="py-2 pr-2 text-right">Total Paket Pickup</th>
+                    <th class="py-2 pr-2 text-right">Kali Retur</th>
+                    <th class="py-2 text-right">Total Paket Retur</th>
+                  </tr>
+                </thead>
+                <tbody id="rekapKurirBody" class="divide-y divide-slate-800/70 text-slate-200"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Rekap per Nama Sekuriti -->
+          <div class="rounded-2xl border border-slate-800 bg-[#121826] p-4 sm:p-5 space-y-3">
+            <h4 class="text-sm font-bold text-emerald-300">Rekap per Nama Sekuriti</h4>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-xs">
+                <thead class="border-b border-slate-800 text-slate-400">
+                  <tr>
+                    <th class="py-2 pr-2">Sekuriti</th>
+                    <th class="py-2 pr-2 text-right">Pickup (Paket)</th>
+                    <th class="py-2 pr-2 text-right">Retur (Paket)</th>
+                    <th class="py-2 text-right">Piket Keliling</th>
+                  </tr>
+                </thead>
+                <tbody id="rekapSecurityBody" class="divide-y divide-slate-800/70 text-slate-200"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUB-TAB 5: SETTING (USER & KURIR) -->
+      <div id="adminPanelSetting" class="hidden space-y-6">
         <div class="rounded-2xl border border-slate-800 bg-[#121826] p-4 sm:p-5">
           <h3 class="text-sm font-bold text-white mb-3">Tambah Staf Sekuriti / Admin</h3>
           <form onsubmit="addUser(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
@@ -395,9 +643,7 @@
                 <th class="py-2.5">Aksi Admin</th>
               </tr>
             </thead>
-            <tbody id="adminUsersBody" class="divide-y divide-slate-800/70 text-slate-200">
-              <tr><td colspan="7" class="py-4 text-center text-slate-400">Memuat data user...</td></tr>
-            </tbody>
+            <tbody id="adminUsersBody" class="divide-y divide-slate-800/70 text-slate-200"></tbody>
           </table>
         </div>
 
@@ -421,13 +667,13 @@
   </main>
 
   <!-- ===================================================== -->
-  <!-- MODAL LIHAT FOTO (SEKURITI & ADMIN)                   -->
+  <!-- MODAL LIHAT FOTO (SINGLE & MULTI-FOTO PIKET KELILING)  -->
   <!-- ===================================================== -->
   <div id="photoViewerModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 p-3.5 backdrop-blur-xs">
-    <div class="w-full max-w-2xl rounded-2xl border border-slate-700 bg-[#121826] p-4 shadow-2xl space-y-3">
+    <div class="w-full max-w-3xl rounded-2xl border border-slate-700 bg-[#121826] p-4 shadow-2xl space-y-3 max-h-[92vh] overflow-y-auto">
       <div class="flex items-center justify-between gap-2">
         <div>
-          <h3 id="photoModalTitle" class="text-sm font-bold text-white">Bukti Foto Pickup</h3>
+          <h3 id="photoModalTitle" class="text-sm font-bold text-white">Bukti Foto</h3>
           <p id="photoModalSub" class="text-[11px] text-slate-400">-</p>
         </div>
         <button onclick="closePhotoModal()" class="rounded-lg border border-slate-700 bg-slate-800 px-2.5 py-1 text-xs text-slate-200 hover:bg-slate-700">
@@ -435,21 +681,26 @@
         </button>
       </div>
 
-      <div class="overflow-hidden rounded-xl border border-slate-800 bg-black flex items-center justify-center min-h-[240px]">
-        <img id="photoModalImg" alt="Foto Pickup" class="max-h-[70vh] w-full object-contain" />
+      <!-- Mode 1 Foto (Pickup / Retur) -->
+      <div id="singlePhotoBox" class="space-y-3">
+        <div class="overflow-hidden rounded-xl border border-slate-800 bg-black flex items-center justify-center min-h-[220px]">
+          <img id="photoModalImg" alt="Bukti Foto" class="max-h-[65vh] w-full object-contain" />
+        </div>
+        <div class="flex justify-end">
+          <a id="photoModalDriveLink" href="#" target="_blank" rel="noopener noreferrer"
+            class="rounded-xl border border-sky-500/40 bg-sky-500/10 px-3.5 py-2 text-xs font-semibold text-sky-300 hover:bg-sky-500/20 transition">
+            Buka Resolusi Penuh di Google Drive ↗
+          </a>
+        </div>
       </div>
 
-      <div class="flex justify-end">
-        <a id="photoModalDriveLink" href="#" target="_blank" rel="noopener noreferrer"
-          class="rounded-xl border border-sky-500/40 bg-sky-500/10 px-3.5 py-2 text-xs font-semibold text-sky-300 hover:bg-sky-500/20 transition">
-          Buka Resolusi Penuh di Google Drive ↗
-        </a>
-      </div>
+      <!-- Mode Galeri Multi-Foto (Piket Keliling Max 12 Foto) -->
+      <div id="multiPhotoBox" class="hidden grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
     </div>
   </div>
 
   <!-- ===================================================== -->
-  <!-- MODAL EDIT JUMLAH PAKET (SEKURITI)                    -->
+  <!-- MODAL EDIT JUMLAH PAKET (PICKUP & RETUR)              -->
   <!-- ===================================================== -->
   <div id="editPaketModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-xs">
     <div class="w-full max-w-sm rounded-2xl border border-slate-700 bg-[#121826] p-5 shadow-2xl">
@@ -461,9 +712,10 @@
 
       <form onsubmit="submitEditPaket(event)" class="space-y-3.5">
         <input type="hidden" id="editLogId" />
+        <input type="hidden" id="editLogType" />
         <div>
           <label for="editPaketInput" class="block text-xs text-slate-300 mb-1">
-            Jumlah Paket Dibawa <span class="text-slate-500">(kosongkan jika belum ada)</span>
+            Jumlah Paket <span class="text-slate-500">(kosongkan jika belum ada)</span>
           </label>
           <input id="editPaketInput" type="number" min="0" step="1" inputmode="numeric" placeholder="Masukkan jumlah paket"
             class="w-full rounded-xl border border-slate-700 bg-[#0b0f17] px-3.5 py-2.5 text-sm text-white focus:border-sky-400 focus:outline-none" />
@@ -517,20 +769,26 @@
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbx9s2DyYAdHjURv_pPhYkdeXfVehC6I9Ja2fuSYZcW8bVCREuiZRiiLRyaPvXPsqus/exec';
     const STORAGE_KEY = 'lapor_pak_scrms_session_v1';
+    const MAX_PIKET_PHOTOS = 12;
 
     let session = null;
-    let adminCache = { logs: [], users: [], kurir: [] };
-    let securityTodayLogs = [];
+    let adminCache = { logs: [], retur_logs: [], piket_logs: [], users: [], kurir: [] };
+    let securityMenu = 'pickup'; // 'pickup' | 'retur' | 'piket'
+    let securityHistoryCache = [];
     let forcePinChangeMode = false;
 
-    // State Kamera Dual-Capture
-    let currentStream = null;
-    let activeCameraStep = 0;
+    // State Kamera Pickup / Retur
+    let paketStream = null;
+    let paketCameraStep = 0; // 1 = Armada / Retur, 2 = Selfie Pickup
     let rearPhotoCanvas = null;
     let frontPhotoCanvas = null;
-    let stitchedBase64 = '';
+    let paketFinalBase64 = '';
 
-    // State PWA Install Prompt
+    // State Kamera & Daftar Foto Piket Keliling (Max 12)
+    let piketStream = null;
+    let piketPhotosBase64 = [];
+
+    // State PWA Install
     let deferredInstallPrompt = null;
 
     window.addEventListener('beforeinstallprompt', (e) => {
@@ -554,6 +812,9 @@
     }
 
     window.addEventListener('DOMContentLoaded', () => {
+      const todayIso = new Date().toISOString().slice(0, 10);
+      document.getElementById('rekapDateInput').value = todayIso;
+
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved) {
         try {
@@ -690,11 +951,15 @@
     }
 
     function logout() {
-      stopCamera();
-      resetCapturedPhotos();
+      stopPaketCamera();
+      stopPiketCamera();
+      resetPaketPhotos();
+      piketPhotosBase64 = [];
+      renderPiketThumbs();
+
       session = null;
-      adminCache = { logs: [], users: [], kurir: [] };
-      securityTodayLogs = [];
+      adminCache = { logs: [], retur_logs: [], piket_logs: [], users: [], kurir: [] };
+      securityHistoryCache = [];
       localStorage.removeItem(STORAGE_KEY);
       showLoginView();
     }
@@ -705,7 +970,7 @@
       document.getElementById('viewSecurity').classList.add('hidden');
       document.getElementById('viewAdmin').classList.add('hidden');
       document.getElementById('sessionActions').classList.add('hidden');
-      document.getElementById('navSubtitle').textContent = 'Sistem Pelaporan Pickup Kurir';
+      document.getElementById('navSubtitle').textContent = 'Sistem Pelaporan Pos & Piket';
     }
 
     function enterAuthenticatedView() {
@@ -723,7 +988,7 @@
         document.getElementById('secGreeting').textContent = session.nama;
 
         loadKurirAktif();
-        loadSecurityLogs();
+        switchSecurityMenu('pickup');
 
         if (session.wajib_ganti_pin) {
           openChangePinModal(true);
@@ -738,26 +1003,85 @@
     }
 
     // =====================================================
-    // MODUL KAMERA DUAL-CAPTURE & STITCHING PROPORSIONAL
+    // PORTAL SEKURITI: SWITCH 3 MENU (A: PICKUP, B: RETUR, C: PIKET)
     // =====================================================
-    async function startCameraStep(step) {
-      stopCamera();
-      activeCameraStep = step;
+    function switchSecurityMenu(menu) {
+      stopPaketCamera();
+      stopPiketCamera();
+      securityMenu = menu;
 
-      const stage = document.getElementById('cameraStage');
-      const video = document.getElementById('cameraVideo');
-      const label = document.getElementById('cameraModeLabel');
+      const setMenuStyle = (id, active, borderClass, bgClass, textClass) => {
+        const el = document.getElementById(id);
+        el.className = active
+          ? `rounded-xl border ${borderClass} ${bgClass} p-2.5 text-left transition active:scale-[0.98]`
+          : 'rounded-xl border border-slate-700 bg-[#0b0f17] p-2.5 text-left transition active:scale-[0.98]';
+      };
 
-      const isFront = step === 2;
-      label.textContent = isFront
-        ? 'Langkah 2: Selfie Wajah Sekuriti (Depan)'
-        : 'Langkah 1: Foto Armada & Muatan (Belakang)';
+      setMenuStyle('menuBtnPickup', menu === 'pickup', 'border-sky-400', 'bg-sky-500/15');
+      setMenuStyle('menuBtnRetur', menu === 'retur', 'border-amber-400', 'bg-amber-500/15');
+      setMenuStyle('menuBtnPiket', menu === 'piket', 'border-emerald-400', 'bg-emerald-500/15');
+
+      resetPaketPhotos();
+
+      if (menu === 'pickup' || menu === 'retur') {
+        document.getElementById('panelPaketForm').classList.remove('hidden');
+        document.getElementById('panelPiketForm').classList.add('hidden');
+
+        const isRetur = menu === 'retur';
+        document.getElementById('paketFormTitle').textContent = isRetur ? 'B. Laporan Retur' : 'A. Laporan Pickup';
+        document.getElementById('paketFormDesc').textContent = isRetur
+          ? 'Pencatatan paket retur kurir (1 foto bukti tanpa selfie)'
+          : 'Dokumentasi armada (kamera belakang) + selfie sekuriti';
+
+        document.getElementById('paketPhotoHeading').innerHTML = isRetur
+          ? '3. Dokumentasi Foto Retur (1 Foto) <span class="text-rose-400">*</span>'
+          : '3. Dokumentasi Foto Pickup (2 Langkah) <span class="text-rose-400">*</span>';
+
+        document.getElementById('paketPhotoSub').textContent = isRetur
+          ? 'Ambil 1 foto bukti paket/dokumen retur tanpa selfie'
+          : 'Jepret armada (kamera belakang), lalu selfie sekuriti';
+
+        document.getElementById('pickupCameraControls').classList.toggle('hidden', isRetur);
+        document.getElementById('returCameraControls').classList.toggle('hidden', !isRetur);
+        document.getElementById('btnSubmitPaket').textContent = isRetur ? 'Kirim Laporan Retur' : 'Kirim Laporan Pickup';
+
+        document.getElementById('secHistoryTitle').textContent = isRetur
+          ? 'Riwayat Laporan Retur Anda Hari Ini'
+          : 'Riwayat Laporan Pickup Anda Hari Ini';
+        document.getElementById('secHistorySub').textContent = 'Lihat foto bukti atau edit jumlah paket';
+      } else {
+        document.getElementById('panelPaketForm').classList.add('hidden');
+        document.getElementById('panelPiketForm').classList.remove('hidden');
+        renderPiketThumbs();
+
+        document.getElementById('secHistoryTitle').textContent = 'Riwayat Piket Keliling Anda Hari Ini';
+        document.getElementById('secHistorySub').textContent = 'Lihat foto ruangan & keterangan Piket Keliling';
+      }
+
+      loadCurrentSecurityHistory();
+    }
+
+    // =====================================================
+    // KAMERA PICKUP (2 FOTO STITCH 70:30) & RETUR (1 FOTO)
+    // =====================================================
+    async function startPaketCamera(step) {
+      stopPaketCamera();
+      paketCameraStep = step;
+
+      const stage = document.getElementById('paketCameraStage');
+      const video = document.getElementById('paketCameraVideo');
+      const label = document.getElementById('paketCameraModeLabel');
+
+      const isFront = (securityMenu === 'pickup' && step === 2);
+      label.textContent = securityMenu === 'retur'
+        ? 'Foto Bukti Retur'
+        : (isFront ? 'Langkah 2: Selfie Sekuriti (Depan)' : 'Langkah 1: Foto Armada (Belakang)');
 
       video.classList.toggle('mirror-front', isFront);
       stage.classList.remove('hidden');
 
       try {
-        currentStream = await navigator.mediaDevices.getUserMedia({
+        paketStream = await navigator.mediaDevices.getUserMedia({
           audio: false,
           video: {
             facingMode: { ideal: isFront ? 'user' : 'environment' },
@@ -765,26 +1089,25 @@
             height: { ideal: 960 }
           }
         });
-        video.srcObject = currentStream;
+        video.srcObject = paketStream;
         await video.play();
       } catch (err) {
-        stopCamera();
-        showAlert('Tidak dapat mengakses kamera: ' + err.message + '. Pastikan izin kamera di browser diizinkan.', 'error');
+        stopPaketCamera();
+        showAlert('Gagal mengakses kamera: ' + err.message, 'error');
       }
     }
 
-    function stopCamera() {
-      if (currentStream) {
-        currentStream.getTracks().forEach((t) => t.stop());
-        currentStream = null;
+    function stopPaketCamera() {
+      if (paketStream) {
+        paketStream.getTracks().forEach((t) => t.stop());
+        paketStream = null;
       }
-      const video = document.getElementById('cameraVideo');
-      video.srcObject = null;
-      document.getElementById('cameraStage').classList.add('hidden');
+      document.getElementById('paketCameraVideo').srcObject = null;
+      document.getElementById('paketCameraStage').classList.add('hidden');
     }
 
-    function captureCurrentStep() {
-      const video = document.getElementById('cameraVideo');
+    function capturePaketStep() {
+      const video = document.getElementById('paketCameraVideo');
       if (!video.videoWidth || !video.videoHeight) {
         return showAlert('Kamera belum siap, tunggu sebentar lalu jepret ulang.', 'error');
       }
@@ -794,36 +1117,43 @@
       snap.height = video.videoHeight;
       const ctx = snap.getContext('2d');
 
-      if (activeCameraStep === 2) {
+      const isFront = (securityMenu === 'pickup' && paketCameraStep === 2);
+      if (isFront) {
         ctx.translate(snap.width, 0);
         ctx.scale(-1, 1);
       }
       ctx.drawImage(video, 0, 0, snap.width, snap.height);
 
-      if (activeCameraStep === 1) {
-        rearPhotoCanvas = snap;
-        updatePhotoStatusBadge();
-        startCameraStep(2);
+      if (securityMenu === 'retur') {
+        stopPaketCamera();
+        buildSingleReturCanvas(snap);
+        updatePaketBadge('1/1 Foto Retur');
       } else {
-        frontPhotoCanvas = snap;
-        stopCamera();
-        updatePhotoStatusBadge();
-        buildStitchedCollage();
+        if (paketCameraStep === 1) {
+          rearPhotoCanvas = snap;
+          updatePaketBadge(frontPhotoCanvas ? '2/2 Foto' : '1/2 Foto Armada');
+          startPaketCamera(2);
+        } else {
+          frontPhotoCanvas = snap;
+          stopPaketCamera();
+          updatePaketBadge(rearPhotoCanvas ? '2/2 Foto' : '1/2 Selfie');
+          buildPickupCollage();
+        }
       }
     }
 
-    function updatePhotoStatusBadge() {
-      const badge = document.getElementById('photoStepBadge');
-      const count = (rearPhotoCanvas ? 1 : 0) + (frontPhotoCanvas ? 1 : 0);
-      badge.textContent = `${count}/2 Foto`;
-      badge.className = count === 2
+    function updatePaketBadge(text) {
+      const badge = document.getElementById('paketPhotoBadge');
+      badge.textContent = text;
+      const ready = Boolean(paketFinalBase64);
+      badge.className = ready
         ? 'rounded-full bg-emerald-500/20 border border-emerald-500/40 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-300'
         : 'rounded-full bg-amber-500/20 border border-amber-500/40 px-2.5 py-0.5 text-[11px] font-semibold text-amber-300';
     }
 
-    function refreshStitchedPreviewIfReady() {
-      if (rearPhotoCanvas && frontPhotoCanvas) {
-        buildStitchedCollage();
+    function refreshPaketPreviewIfReady() {
+      if (securityMenu === 'pickup' && rearPhotoCanvas && frontPhotoCanvas) {
+        buildPickupCollage();
       }
     }
 
@@ -844,7 +1174,7 @@
       ctx.drawImage(sourceCanvas, sx, sy, sw, sh, dx, dy, dWidth, dHeight);
     }
 
-    function buildStitchedCollage() {
+    function buildPickupCollage() {
       if (!rearPhotoCanvas || !frontPhotoCanvas) return;
 
       const W = 1200;
@@ -891,7 +1221,7 @@
 
       ctx.fillStyle = '#f8fafc';
       ctx.font = 'bold 22px sans-serif';
-      ctx.fillText(`LAPOR PAK SCRMS  •  ${kurir.toUpperCase()}`, 24, photoH + 36);
+      ctx.fillText(`PICKUP SCRMS  •  ${kurir.toUpperCase()}`, 24, photoH + 36);
 
       ctx.fillStyle = '#cbd5e1';
       ctx.font = '18px sans-serif';
@@ -901,26 +1231,433 @@
         photoH + 68
       );
 
-      stitchedBase64 = out.toDataURL('image/jpeg', 0.78);
-
-      const previewBox = document.getElementById('stitchedPreviewBox');
-      const previewImg = document.getElementById('stitchedPreviewImg');
-      previewImg.src = stitchedBase64;
-      previewBox.classList.remove('hidden');
+      paketFinalBase64 = out.toDataURL('image/jpeg', 0.78);
+      document.getElementById('paketPreviewLabel').textContent = '✓ Hasil Kolase Armada (70%) + Sekuriti (30%)';
+      document.getElementById('paketPreviewImg').src = paketFinalBase64;
+      document.getElementById('paketPreviewBox').classList.remove('hidden');
+      updatePaketBadge('2/2 Foto Siap');
     }
 
-    function resetCapturedPhotos() {
-      stopCamera();
+    function buildSingleReturCanvas(snapCanvas) {
+      const targetW = 1080;
+      const scale = Math.min(1, targetW / snapCanvas.width);
+      const w = Math.round(snapCanvas.width * scale);
+      const h = Math.round(snapCanvas.height * scale);
+
+      const out = document.createElement('canvas');
+      out.width = w;
+      out.height = h;
+      const ctx = out.getContext('2d');
+      ctx.drawImage(snapCanvas, 0, 0, w, h);
+
+      paketFinalBase64 = out.toDataURL('image/jpeg', 0.78);
+      document.getElementById('paketPreviewLabel').textContent = '✓ Foto Bukti Retur Siap';
+      document.getElementById('paketPreviewImg').src = paketFinalBase64;
+      document.getElementById('paketPreviewBox').classList.remove('hidden');
+    }
+
+    function resetPaketPhotos() {
+      stopPaketCamera();
       rearPhotoCanvas = null;
       frontPhotoCanvas = null;
-      stitchedBase64 = '';
-      document.getElementById('stitchedPreviewBox').classList.add('hidden');
-      document.getElementById('stitchedPreviewImg').src = '';
-      updatePhotoStatusBadge();
+      paketFinalBase64 = '';
+      document.getElementById('paketPreviewBox').classList.add('hidden');
+      document.getElementById('paketPreviewImg').src = '';
+      updatePaketBadge('Belum ada foto');
     }
 
     // =====================================================
-    // MODAL LIHAT FOTO (GOOGLE DRIVE PREVIEW)
+    // KAMERA PIKET KELILING (MAX 12 FOTO BERTAHAP)
+    // =====================================================
+    async function startPiketCamera() {
+      if (piketPhotosBase64.length >= MAX_PIKET_PHOTOS) {
+        return showAlert(`Jatah maksimal ${MAX_PIKET_PHOTOS} foto Piket Keliling sudah tercapai.`, 'info');
+      }
+      stopPiketCamera();
+      document.getElementById('piketCameraStage').classList.remove('hidden');
+      updatePiketQuotaUI();
+
+      try {
+        piketStream = await navigator.mediaDevices.getUserMedia({
+          audio: false,
+          video: {
+            facingMode: { ideal: 'environment' },
+            width: { ideal: 1280 },
+            height: { ideal: 960 }
+          }
+        });
+        const video = document.getElementById('piketCameraVideo');
+        video.srcObject = piketStream;
+        await video.play();
+      } catch (err) {
+        stopPiketCamera();
+        showAlert('Gagal membuka kamera Piket Keliling: ' + err.message, 'error');
+      }
+    }
+
+    function stopPiketCamera() {
+      if (piketStream) {
+        piketStream.getTracks().forEach((t) => t.stop());
+        piketStream = null;
+      }
+      document.getElementById('piketCameraVideo').srcObject = null;
+      document.getElementById('piketCameraStage').classList.add('hidden');
+    }
+
+    function capturePiketPhoto() {
+      if (piketPhotosBase64.length >= MAX_PIKET_PHOTOS) {
+        stopPiketCamera();
+        return showAlert(`Maksimal ${MAX_PIKET_PHOTOS} foto per laporan Piket Keliling.`, 'info');
+      }
+
+      const video = document.getElementById('piketCameraVideo');
+      if (!video.videoWidth || !video.videoHeight) {
+        return showAlert('Kamera belum siap, tunggu sebentar.', 'error');
+      }
+
+      const maxW = 1080;
+      const scale = Math.min(1, maxW / video.videoWidth);
+      const w = Math.round(video.videoWidth * scale);
+      const h = Math.round(video.videoHeight * scale);
+
+      const canvas = document.createElement('canvas');
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(video, 0, 0, w, h);
+
+      const b64 = canvas.toDataURL('image/jpeg', 0.74);
+      piketPhotosBase64.push(b64);
+      renderPiketThumbs();
+
+      if (piketPhotosBase64.length >= MAX_PIKET_PHOTOS) {
+        stopPiketCamera();
+        showAlert(`Jatah maksimal ${MAX_PIKET_PHOTOS} foto tercapai. Silakan isi keterangan lalu kirim.`, 'success');
+      }
+    }
+
+    function removePiketPhoto(index) {
+      piketPhotosBase64.splice(index, 1);
+      renderPiketThumbs();
+    }
+
+    function clearAllPiketPhotos() {
+      piketPhotosBase64 = [];
+      renderPiketThumbs();
+    }
+
+    function updatePiketQuotaUI() {
+      const count = piketPhotosBase64.length;
+      const remaining = Math.max(0, MAX_PIKET_PHOTOS - count);
+
+      document.getElementById('piketQuotaInfo').textContent =
+        `Terambil: ${count} / ${MAX_PIKET_PHOTOS} foto • Sisa jatah: ${remaining} foto`;
+
+      document.getElementById('piketCameraLabel').textContent =
+        `Piket Keliling (${count}/${MAX_PIKET_PHOTOS} • Sisa ${remaining})`;
+
+      const btnOpen = document.getElementById('btnOpenPiketCamera');
+      btnOpen.disabled = remaining === 0;
+      btnOpen.textContent = remaining > 0
+        ? `📷 + Ambil Foto Ruangan (Sisa ${remaining} Foto)`
+        : `✓ Kuota Penuh (${MAX_PIKET_PHOTOS}/${MAX_PIKET_PHOTOS} Foto)`;
+    }
+
+    function renderPiketThumbs() {
+      updatePiketQuotaUI();
+      const grid = document.getElementById('piketThumbGrid');
+      if (!piketPhotosBase64.length) {
+        grid.innerHTML = '<p class="col-span-full text-center text-[11px] text-slate-500 py-2">Belum ada foto ruangan yang dijepret.</p>';
+        return;
+      }
+
+      grid.innerHTML = piketPhotosBase64.map((b64, idx) => `
+        <div class="relative overflow-hidden rounded-xl border border-slate-700 bg-black aspect-square">
+          <img src="${b64}" alt="Foto Piket ${idx + 1}" class="h-full w-full object-cover" />
+          <span class="absolute top-1.5 left-1.5 rounded bg-black/75 px-1.5 py-0.5 text-[10px] font-bold text-emerald-300">
+            #${idx + 1}
+          </span>
+          <button type="button" onclick="removePiketPhoto(${idx})"
+            class="absolute top-1.5 right-1.5 rounded bg-rose-600/90 px-1.5 py-0.5 text-[10px] font-bold text-white hover:bg-rose-500">
+            ✕
+          </button>
+        </div>
+      `).join('');
+    }
+
+    // =====================================================
+    // SUBMIT LAPORAN SEKURITI (PICKUP, RETUR, PIKET KELILING)
+    // =====================================================
+    async function loadKurirAktif() {
+      const grid = document.getElementById('kurirGrid');
+      try {
+        const data = await apiPost({ action: 'get_kurir_aktif' });
+        if (data.status !== 'ok' || !data.kurir.length) {
+          grid.innerHTML = '<p class="text-xs text-rose-300 col-span-full">Tidak ada kurir aktif.</p>';
+          return;
+        }
+        grid.innerHTML = '';
+        data.kurir.forEach((k) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.dataset.kurir = k.nama_kurir;
+          btn.className = 'kurir-btn rounded-xl border border-slate-700 bg-[#0b0f17] px-3 py-2.5 text-left transition active:scale-[0.98]';
+          btn.innerHTML = `<span class="block text-[10px] font-semibold uppercase tracking-wide text-slate-400">${escapeHtml(k.kode_kurir)}</span><span class="text-xs font-bold text-slate-100">${escapeHtml(k.nama_kurir)}</span>`;
+          btn.onclick = () => selectKurir(k.nama_kurir, btn);
+          grid.appendChild(btn);
+        });
+      } catch (err) {
+        grid.innerHTML = `<p class="text-xs text-rose-300 col-span-full">${escapeHtml(err.message)}</p>`;
+      }
+    }
+
+    function selectKurir(namaKurir, clickedBtn) {
+      document.getElementById('selectedKurir').value = namaKurir;
+      document.querySelectorAll('.kurir-btn').forEach((b) => {
+        b.classList.remove('border-sky-400', 'bg-sky-500/15');
+        b.classList.add('border-slate-700', 'bg-[#0b0f17]');
+      });
+      clickedBtn.classList.remove('border-slate-700', 'bg-[#0b0f17]');
+      clickedBtn.classList.add('border-sky-400', 'bg-sky-500/15');
+      refreshPaketPreviewIfReady();
+    }
+
+    async function submitPaketLaporan(e) {
+      e.preventDefault();
+      const ekspedisi = document.getElementById('selectedKurir').value.trim();
+      const noPol = document.getElementById('noPolInput').value.trim().toUpperCase();
+      const jumlahPaket = document.getElementById('jumlahPaketInput').value.trim();
+
+      if (!ekspedisi) {
+        return showAlert('Silakan pilih ekspedisi / kurir terlebih dahulu.', 'error');
+      }
+      if (!paketFinalBase64) {
+        return showAlert(
+          securityMenu === 'retur'
+            ? 'Silakan ambil foto bukti retur terlebih dahulu.'
+            : 'Silakan ambil Foto Armada dan Selfie Sekuriti terlebih dahulu.',
+          'error'
+        );
+      }
+
+      const isRetur = securityMenu === 'retur';
+      const btn = document.getElementById('btnSubmitPaket');
+      btn.disabled = true;
+      btn.textContent = 'Mengunggah foto & menyimpan...';
+
+      try {
+        const data = await apiPost({
+          action: isRetur ? 'submit_retur' : 'submit_laporan',
+          user_id: session.user_id,
+          ekspedisi,
+          no_pol: noPol,
+          jumlah_paket: jumlahPaket,
+          image_base64: paketFinalBase64
+        });
+        if (data.status !== 'ok') return showAlert(data.message || 'Gagal mengirim laporan.', 'error');
+
+        document.getElementById('noPolInput').value = '';
+        document.getElementById('jumlahPaketInput').value = '';
+        document.getElementById('selectedKurir').value = '';
+        document.querySelectorAll('.kurir-btn').forEach((b) => {
+          b.classList.remove('border-sky-400', 'bg-sky-500/15');
+          b.classList.add('border-slate-700', 'bg-[#0b0f17]');
+        });
+        resetPaketPhotos();
+
+        showAlert(data.message || 'Laporan berhasil disimpan.', 'success');
+        loadCurrentSecurityHistory();
+      } catch (err) {
+        showAlert(err.message, 'error');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = isRetur ? 'Kirim Laporan Retur' : 'Kirim Laporan Pickup';
+      }
+    }
+
+    async function submitPiketLaporan(e) {
+      e.preventDefault();
+      stopPiketCamera();
+
+      if (!piketPhotosBase64.length) {
+        return showAlert('Ambil minimal 1 foto suasana ruangan untuk Piket Keliling.', 'error');
+      }
+      if (piketPhotosBase64.length > MAX_PIKET_PHOTOS) {
+        return showAlert(`Maksimal ${MAX_PIKET_PHOTOS} foto per laporan Piket Keliling.`, 'error');
+      }
+
+      const keterangan = document.getElementById('piketKeteranganInput').value.trim();
+      const btn = document.getElementById('btnSubmitPiket');
+      btn.disabled = true;
+      btn.textContent = `Mengunggah ${piketPhotosBase64.length} foto Piket Keliling...`;
+
+      try {
+        const data = await apiPost({
+          action: 'submit_piket',
+          user_id: session.user_id,
+          keterangan: keterangan,
+          images: piketPhotosBase64
+        });
+        if (data.status !== 'ok') return showAlert(data.message || 'Gagal mengirim Piket Keliling.', 'error');
+
+        piketPhotosBase64 = [];
+        document.getElementById('piketKeteranganInput').value = '';
+        renderPiketThumbs();
+
+        showAlert(data.message || 'Laporan Piket Keliling berhasil disimpan.', 'success');
+        loadCurrentSecurityHistory();
+      } catch (err) {
+        showAlert(err.message, 'error');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Kirim Laporan Piket Keliling';
+      }
+    }
+
+    // =====================================================
+    // RIWAYAT HARI INI SEKURITI & EDIT PAKET
+    // =====================================================
+    async function loadCurrentSecurityHistory() {
+      const container = document.getElementById('secLogsList');
+      container.innerHTML = '<p class="py-4 text-center text-xs text-slate-400">Memuat riwayat...</p>';
+
+      const actionMap = {
+        pickup: 'get_logs_security',
+        retur: 'get_retur_security',
+        piket: 'get_piket_security'
+      };
+
+      try {
+        const data = await apiPost({ action: actionMap[securityMenu], user_id: session.user_id });
+        if (data.status !== 'ok') return;
+
+        securityHistoryCache = data.logs || [];
+        if (!securityHistoryCache.length) {
+          container.innerHTML = '<p class="py-4 text-center text-xs text-slate-400">Belum ada laporan untuk menu ini hari ini.</p>';
+          return;
+        }
+
+        if (securityMenu === 'piket') {
+          container.innerHTML = securityHistoryCache.map((row) => {
+            const urlsJson = escapeAttr(JSON.stringify(row.foto_urls || []));
+            return `
+              <div class="rounded-xl border border-slate-800 bg-[#0b0f17] p-3 space-y-2">
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <div class="flex items-center gap-2 flex-wrap">
+                      <span class="text-xs font-bold text-emerald-300">${escapeHtml(row.keterangan)}</span>
+                      <span class="text-[11px] text-slate-400">${escapeHtml(row.timestamp)}</span>
+                    </div>
+                    <p class="mt-1 text-xs text-slate-300">Jumlah foto: <strong class="text-white">${row.jumlah_foto} foto</strong></p>
+                  </div>
+                  <button type="button" onclick='openMultiPhotoModal(${urlsJson}, "${escapeAttr(row.piket_id)}", "${escapeAttr(row.timestamp + " • " + row.keterangan)}")'
+                    class="shrink-0 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3 py-1.5 text-xs font-semibold text-emerald-300 hover:bg-emerald-500/20 transition">
+                    Lihat Foto (${row.jumlah_foto})
+                  </button>
+                </div>
+              </div>
+            `;
+          }).join('');
+        } else {
+          const editType = securityMenu;
+          container.innerHTML = securityHistoryCache.map((row) => {
+            const paketText = row.jumlah_paket !== '' ? `${escapeHtml(row.jumlah_paket)} paket` : 'Belum diisi';
+            const noPolText = row.no_pol ? escapeHtml(row.no_pol) : 'No. Pol kosong';
+            const editBadge = row.edit_paket_count > 0
+              ? `<span class="rounded bg-amber-500/15 px-1.5 py-0.5 text-[10px] font-medium text-amber-300">Diedit ${row.edit_paket_count}x</span>`
+              : '';
+            const fotoBtn = row.foto_url
+              ? `<button type="button" onclick="openSinglePhotoModal('${escapeAttr(row.foto_url)}', '${escapeAttr(row.ekspedisi + ' (' + row.log_id + ')')}', '${escapeAttr(row.timestamp + ' • Petugas: ' + row.nama_security)}')"
+                  class="rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1.5 text-xs font-semibold text-emerald-300 hover:bg-emerald-500/20 transition">
+                  Lihat Foto
+                </button>`
+              : '';
+
+            return `
+              <div class="rounded-xl border border-slate-800 bg-[#0b0f17] p-3">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                  <div>
+                    <div class="flex items-center gap-2 flex-wrap">
+                      <span class="text-xs font-bold text-sky-300">${escapeHtml(row.ekspedisi)}</span>
+                      <span class="text-[11px] text-slate-400">${escapeHtml(row.timestamp)}</span>
+                      ${editBadge}
+                    </div>
+                    <p class="mt-1 text-xs text-slate-300">
+                      ${noPolText} • <strong class="text-white">${paketText}</strong>
+                    </p>
+                  </div>
+                  <div class="flex items-center gap-1.5 self-end sm:self-center">
+                    ${fotoBtn}
+                    <button type="button" onclick="openEditPaketModal('${escapeAttr(row.log_id)}', '${editType}')"
+                      class="rounded-lg border border-sky-500/30 bg-sky-500/10 px-2.5 py-1.5 text-xs font-semibold text-sky-300 hover:bg-sky-500/20 transition">
+                      Edit Paket
+                    </button>
+                  </div>
+                </div>
+              </div>
+            `;
+          }).join('');
+        }
+      } catch (err) {
+        container.innerHTML = `<p class="py-4 text-center text-xs text-rose-300">${escapeHtml(err.message)}</p>`;
+      }
+    }
+
+    function openEditPaketModal(logId, logType) {
+      const item = securityHistoryCache.find((r) => r.log_id === logId);
+      if (!item) return;
+
+      document.getElementById('editLogId').value = item.log_id;
+      document.getElementById('editLogType').value = logType;
+      document.getElementById('editPaketInput').value = item.jumlah_paket;
+      document.getElementById('editPaketMeta').textContent =
+        `${item.ekspedisi} • ${item.timestamp} (Total edit sejauh ini: ${item.edit_paket_count}x)`;
+
+      const modal = document.getElementById('editPaketModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.getElementById('editPaketInput').focus();
+    }
+
+    function closeEditPaketModal() {
+      const modal = document.getElementById('editPaketModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    async function submitEditPaket(e) {
+      e.preventDefault();
+      const logId = document.getElementById('editLogId').value;
+      const logType = document.getElementById('editLogType').value;
+      const paketBaru = document.getElementById('editPaketInput').value.trim();
+
+      const actionName = logType === 'retur' ? 'update_jumlah_paket_retur' : 'update_jumlah_paket';
+      const btn = document.getElementById('btnSavePaket');
+      btn.disabled = true;
+      btn.textContent = 'Menyimpan...';
+
+      try {
+        const data = await apiPost({
+          action: actionName,
+          user_id: session.user_id,
+          log_id: logId,
+          jumlah_paket: paketBaru
+        });
+        if (data.status !== 'ok') return showAlert(data.message || 'Gagal memperbarui jumlah paket.', 'error');
+
+        closeEditPaketModal();
+        showAlert(data.message, 'success');
+        loadCurrentSecurityHistory();
+      } catch (err) {
+        showAlert(err.message, 'error');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Simpan';
+      }
+    }
+
+    // =====================================================
+    // MODAL LIHAT FOTO (SINGLE & MULTI-FOTO PIKET)
     // =====================================================
     function extractDriveFileId(url) {
       if (!url) return '';
@@ -931,19 +1668,50 @@
       return '';
     }
 
-    function openPhotoModal(fotoUrl, title, subtitle) {
-      if (!fotoUrl) {
-        return showAlert('Laporan ini belum memiliki lampiran foto.', 'info');
-      }
-      const fileId = extractDriveFileId(fotoUrl);
-      const directImgUrl = fileId
-        ? `https://drive.google.com/thumbnail?id=${fileId}&sz=w1600`
-        : fotoUrl;
+    function driveThumbUrl(url) {
+      const id = extractDriveFileId(url);
+      return id ? `https://drive.google.com/thumbnail?id=${id}&sz=w1600` : url;
+    }
 
-      document.getElementById('photoModalTitle').textContent = title || 'Bukti Foto Pickup';
+    function openSinglePhotoModal(fotoUrl, title, subtitle) {
+      if (!fotoUrl) return showAlert('Tidak ada lampiran foto.', 'info');
+      document.getElementById('singlePhotoBox').classList.remove('hidden');
+      document.getElementById('multiPhotoBox').classList.add('hidden');
+      document.getElementById('multiPhotoBox').classList.remove('grid');
+
+      document.getElementById('photoModalTitle').textContent = title || 'Bukti Foto';
       document.getElementById('photoModalSub').textContent = subtitle || '';
-      document.getElementById('photoModalImg').src = directImgUrl;
+      document.getElementById('photoModalImg').src = driveThumbUrl(fotoUrl);
       document.getElementById('photoModalDriveLink').href = fotoUrl;
+
+      const modal = document.getElementById('photoViewerModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function openMultiPhotoModal(urls, title, subtitle) {
+      const list = Array.isArray(urls) ? urls : [];
+      if (!list.length) return showAlert('Tidak ada foto Piket Keliling.', 'info');
+
+      document.getElementById('singlePhotoBox').classList.add('hidden');
+      const multiBox = document.getElementById('multiPhotoBox');
+      multiBox.classList.remove('hidden');
+      multiBox.classList.add('grid');
+
+      document.getElementById('photoModalTitle').textContent = title || 'Foto Piket Keliling';
+      document.getElementById('photoModalSub').textContent = subtitle || '';
+
+      multiBox.innerHTML = list.map((u, i) => `
+        <div class="rounded-xl border border-slate-800 bg-black p-1.5 space-y-1.5">
+          <img src="${escapeAttr(driveThumbUrl(u))}" alt="Foto ${i + 1}" class="h-40 w-full rounded-lg object-cover" />
+          <div class="flex items-center justify-between px-1">
+            <span class="text-[11px] font-semibold text-emerald-300">Foto #${i + 1}</span>
+            <a href="${escapeAttr(u)}" target="_blank" rel="noopener noreferrer" class="text-[11px] text-sky-400 hover:underline">
+              Drive ↗
+            </a>
+          </div>
+        </div>
+      `).join('');
 
       const modal = document.getElementById('photoViewerModal');
       modal.classList.remove('hidden');
@@ -955,6 +1723,7 @@
       modal.classList.add('hidden');
       modal.classList.remove('flex');
       document.getElementById('photoModalImg').src = '';
+      document.getElementById('multiPhotoBox').innerHTML = '';
     }
 
     // =====================================================
@@ -1021,209 +1790,23 @@
     }
 
     // =====================================================
-    // HALAMAN SEKURITI: KURIR, LAPORAN & EDIT PAKET
-    // =====================================================
-    async function loadKurirAktif() {
-      const grid = document.getElementById('kurirGrid');
-      try {
-        const data = await apiPost({ action: 'get_kurir_aktif' });
-        if (data.status !== 'ok' || !data.kurir.length) {
-          grid.innerHTML = '<p class="text-xs text-rose-300 col-span-full">Tidak ada kurir aktif.</p>';
-          return;
-        }
-        grid.innerHTML = '';
-        data.kurir.forEach((k) => {
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.dataset.kurir = k.nama_kurir;
-          btn.className = 'kurir-btn rounded-xl border border-slate-700 bg-[#0b0f17] px-3 py-2.5 text-left transition active:scale-[0.98]';
-          btn.innerHTML = `<span class="block text-[10px] font-semibold uppercase tracking-wide text-slate-400">${escapeHtml(k.kode_kurir)}</span><span class="text-xs font-bold text-slate-100">${escapeHtml(k.nama_kurir)}</span>`;
-          btn.onclick = () => selectKurir(k.nama_kurir, btn);
-          grid.appendChild(btn);
-        });
-      } catch (err) {
-        grid.innerHTML = `<p class="text-xs text-rose-300 col-span-full">${escapeHtml(err.message)}</p>`;
-      }
-    }
-
-    function selectKurir(namaKurir, clickedBtn) {
-      document.getElementById('selectedKurir').value = namaKurir;
-      document.querySelectorAll('.kurir-btn').forEach((b) => {
-        b.classList.remove('border-sky-400', 'bg-sky-500/15');
-        b.classList.add('border-slate-700', 'bg-[#0b0f17]');
-      });
-      clickedBtn.classList.remove('border-slate-700', 'bg-[#0b0f17]');
-      clickedBtn.classList.add('border-sky-400', 'bg-sky-500/15');
-      refreshStitchedPreviewIfReady();
-    }
-
-    async function submitLaporan(e) {
-      e.preventDefault();
-      const ekspedisi = document.getElementById('selectedKurir').value.trim();
-      const noPol = document.getElementById('noPolInput').value.trim().toUpperCase();
-      const jumlahPaket = document.getElementById('jumlahPaketInput').value.trim();
-
-      if (!ekspedisi) {
-        return showAlert('Silakan pilih ekspedisi / kurir terlebih dahulu.', 'error');
-      }
-      if (!stitchedBase64) {
-        return showAlert('Silakan ambil Foto Armada dan Selfie Sekuriti terlebih dahulu.', 'error');
-      }
-
-      buildStitchedCollage();
-
-      const btn = document.getElementById('btnSubmitLaporan');
-      btn.disabled = true;
-      btn.textContent = 'Mengunggah foto & menyimpan...';
-
-      try {
-        const data = await apiPost({
-          action: 'submit_laporan',
-          user_id: session.user_id,
-          ekspedisi,
-          no_pol: noPol,
-          jumlah_paket: jumlahPaket,
-          image_base64: stitchedBase64
-        });
-        if (data.status !== 'ok') return showAlert(data.message || 'Gagal mengirim laporan.', 'error');
-
-        document.getElementById('noPolInput').value = '';
-        document.getElementById('jumlahPaketInput').value = '';
-        document.getElementById('selectedKurir').value = '';
-        document.querySelectorAll('.kurir-btn').forEach((b) => {
-          b.classList.remove('border-sky-400', 'bg-sky-500/15');
-          b.classList.add('border-slate-700', 'bg-[#0b0f17]');
-        });
-        resetCapturedPhotos();
-
-        showAlert(`Laporan ${data.data.log_id} & foto berhasil tersimpan ke Drive.`, 'success');
-        loadSecurityLogs();
-      } catch (err) {
-        showAlert(err.message, 'error');
-      } finally {
-        btn.disabled = false;
-        btn.textContent = 'Kirim Laporan & Upload Foto';
-      }
-    }
-
-    async function loadSecurityLogs() {
-      const container = document.getElementById('secLogsList');
-      try {
-        const data = await apiPost({ action: 'get_logs_security', user_id: session.user_id });
-        if (data.status !== 'ok') return;
-
-        securityTodayLogs = data.logs || [];
-        if (!securityTodayLogs.length) {
-          container.innerHTML = '<p class="py-4 text-center text-xs text-slate-400">Belum ada laporan hari ini.</p>';
-          return;
-        }
-
-        container.innerHTML = securityTodayLogs.map((row) => {
-          const paketText = row.jumlah_paket !== '' ? `${escapeHtml(row.jumlah_paket)} paket` : 'Belum diisi';
-          const noPolText = row.no_pol ? escapeHtml(row.no_pol) : 'No. Pol kosong';
-          const editBadge = row.edit_paket_count > 0
-            ? `<span class="rounded bg-amber-500/15 px-1.5 py-0.5 text-[10px] font-medium text-amber-300">Diedit ${row.edit_paket_count}x</span>`
-            : '';
-          const fotoBtn = row.foto_url
-            ? `<button type="button" onclick="openPhotoModal('${escapeAttr(row.foto_url)}', '${escapeAttr(row.ekspedisi + ' (' + row.log_id + ')')}', '${escapeAttr(row.timestamp + ' • Petugas: ' + row.nama_security)}')"
-                class="rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1.5 text-xs font-semibold text-emerald-300 hover:bg-emerald-500/20 transition">
-                Lihat Foto
-              </button>`
-            : '';
-
-          return `
-            <div class="rounded-xl border border-slate-800 bg-[#0b0f17] p-3">
-              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-                <div>
-                  <div class="flex items-center gap-2 flex-wrap">
-                    <span class="text-xs font-bold text-sky-300">${escapeHtml(row.ekspedisi)}</span>
-                    <span class="text-[11px] text-slate-400">${escapeHtml(row.timestamp)}</span>
-                    ${editBadge}
-                  </div>
-                  <p class="mt-1 text-xs text-slate-300">
-                    ${noPolText} • <strong class="text-white">${paketText}</strong>
-                  </p>
-                </div>
-                <div class="flex items-center gap-1.5 self-end sm:self-center">
-                  ${fotoBtn}
-                  <button type="button" onclick="openEditPaketModal('${escapeAttr(row.log_id)}')"
-                    class="rounded-lg border border-sky-500/30 bg-sky-500/10 px-2.5 py-1.5 text-xs font-semibold text-sky-300 hover:bg-sky-500/20 transition">
-                    Edit Paket
-                  </button>
-                </div>
-              </div>
-            </div>
-          `;
-        }).join('');
-      } catch (err) {
-        container.innerHTML = `<p class="py-4 text-center text-xs text-rose-300">${escapeHtml(err.message)}</p>`;
-      }
-    }
-
-    function openEditPaketModal(logId) {
-      const item = securityTodayLogs.find((r) => r.log_id === logId);
-      if (!item) return;
-
-      document.getElementById('editLogId').value = item.log_id;
-      document.getElementById('editPaketInput').value = item.jumlah_paket;
-      document.getElementById('editPaketMeta').textContent =
-        `${item.ekspedisi} • ${item.timestamp} (Total edit sejauh ini: ${item.edit_paket_count}x)`;
-
-      const modal = document.getElementById('editPaketModal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-      document.getElementById('editPaketInput').focus();
-    }
-
-    function closeEditPaketModal() {
-      const modal = document.getElementById('editPaketModal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    async function submitEditPaket(e) {
-      e.preventDefault();
-      const logId = document.getElementById('editLogId').value;
-      const paketBaru = document.getElementById('editPaketInput').value.trim();
-
-      const btn = document.getElementById('btnSavePaket');
-      btn.disabled = true;
-      btn.textContent = 'Menyimpan...';
-
-      try {
-        const data = await apiPost({
-          action: 'update_jumlah_paket',
-          user_id: session.user_id,
-          log_id: logId,
-          jumlah_paket: paketBaru
-        });
-        if (data.status !== 'ok') return showAlert(data.message || 'Gagal memperbarui jumlah paket.', 'error');
-
-        closeEditPaketModal();
-        showAlert(data.message, 'success');
-        loadSecurityLogs();
-      } catch (err) {
-        showAlert(err.message, 'error');
-      } finally {
-        btn.disabled = false;
-        btn.textContent = 'Simpan';
-      }
-    }
-
-    // =====================================================
-    // HALAMAN ADMIN: DASHBOARD & SETTING
+    // HALAMAN ADMIN: SUB-TAB TERPISAH & REKAP HARIAN
     // =====================================================
     function switchAdminTab(tab) {
-      const isDash = tab === 'dashboard';
-      document.getElementById('btnTabDashboard').className = isDash
-        ? 'rounded-lg px-4 py-2 text-xs font-bold bg-sky-500 text-slate-950 transition'
-        : 'rounded-lg px-4 py-2 text-xs font-bold text-slate-400 hover:text-white transition';
-      document.getElementById('btnTabSetting').className = !isDash
-        ? 'rounded-lg px-4 py-2 text-xs font-bold bg-sky-500 text-slate-950 transition'
-        : 'rounded-lg px-4 py-2 text-xs font-bold text-slate-400 hover:text-white transition';
+      const tabs = ['pickup', 'retur', 'piket', 'rekap', 'setting'];
+      tabs.forEach((t) => {
+        const btn = document.getElementById('adminTab' + t.charAt(0).toUpperCase() + t.slice(1));
+        const panel = document.getElementById('adminPanel' + t.charAt(0).toUpperCase() + t.slice(1));
+        const active = t === tab;
+        btn.className = active
+          ? 'rounded-lg px-3.5 py-2 text-xs font-bold bg-sky-500 text-slate-950 transition'
+          : 'rounded-lg px-3.5 py-2 text-xs font-bold text-slate-400 hover:text-white transition';
+        panel.classList.toggle('hidden', !active);
+      });
 
-      document.getElementById('adminDashboardTab').classList.toggle('hidden', !isDash);
-      document.getElementById('adminSettingTab').classList.toggle('hidden', isDash);
+      if (tab === 'rekap') {
+        renderAdminRekap();
+      }
     }
 
     async function loadAdminData() {
@@ -1233,12 +1816,18 @@
 
         adminCache = {
           logs: data.logs || [],
+          retur_logs: data.retur_logs || [],
+          piket_logs: data.piket_logs || [],
           users: data.users || [],
           kurir: data.kurir || []
         };
+
         updateAdminStats();
-        populateKurirFilter();
-        renderAdminLogs();
+        populateKurirFilters();
+        renderAdminPickup();
+        renderAdminRetur();
+        renderAdminPiket();
+        renderAdminRekap();
         renderAdminUsers();
         renderAdminKurir();
       } catch (err) {
@@ -1248,58 +1837,57 @@
 
     function updateAdminStats() {
       const today = new Date().toISOString().slice(0, 10);
-      const todayCount = adminCache.logs.filter((l) => l.dateStr === today).length;
-      const editedCount = adminCache.logs.filter((l) => (l.edit_paket_count || 0) > 0).length;
-      const activeSec = adminCache.users.filter((u) => u.role === 'security' && u.status === 'AKTIF').length;
 
-      document.getElementById('statTodayCount').textContent = todayCount;
-      document.getElementById('statTotalCount').textContent = adminCache.logs.length;
-      document.getElementById('statEditedCount').textContent = editedCount;
-      document.getElementById('statActiveSec').textContent = activeSec;
+      document.getElementById('statPickupToday').textContent = adminCache.logs.filter((r) => r.dateStr === today).length;
+      document.getElementById('statPickupTotal').textContent = adminCache.logs.length;
+      document.getElementById('statPickupEdited').textContent = adminCache.logs.filter((r) => (r.edit_paket_count || 0) > 0).length;
+      document.getElementById('statActiveSec').textContent = adminCache.users.filter((u) => u.role === 'security' && u.status === 'AKTIF').length;
+
+      document.getElementById('statReturToday').textContent = adminCache.retur_logs.filter((r) => r.dateStr === today).length;
+      document.getElementById('statReturTotal').textContent = adminCache.retur_logs.length;
+      document.getElementById('statReturEdited').textContent = adminCache.retur_logs.filter((r) => (r.edit_paket_count || 0) > 0).length;
+
+      document.getElementById('statPiketToday').textContent = adminCache.piket_logs.filter((r) => r.dateStr === today).length;
+      document.getElementById('statPiketTotal').textContent = adminCache.piket_logs.length;
     }
 
-    function populateKurirFilter() {
-      const sel = document.getElementById('filterKurir');
-      const currentVal = sel.value;
-      const names = [...new Set(adminCache.logs.map((l) => l.ekspedisi).filter(Boolean))];
-      sel.innerHTML = '<option value="">Semua Kurir</option>' + names.map((n) =>
-        `<option value="${escapeAttr(n)}">${escapeHtml(n)}</option>`
-      ).join('');
-      sel.value = currentVal;
-    }
+    function populateKurirFilters() {
+      const allKurirNames = [
+        ...new Set([
+          ...adminCache.kurir.map((k) => k.nama_kurir),
+          ...adminCache.logs.map((l) => l.ekspedisi),
+          ...adminCache.retur_logs.map((r) => r.ekspedisi)
+        ].filter(Boolean))
+      ];
 
-    function renderAdminLogs() {
-      const q = (document.getElementById('filterSearch').value || '').toLowerCase().trim();
-      const kurir = document.getElementById('filterKurir').value;
-      const dateVal = document.getElementById('filterDate').value;
-
-      const filtered = adminCache.logs.filter((row) => {
-        if (kurir && row.ekspedisi !== kurir) return false;
-        if (dateVal && row.dateStr !== dateVal) return false;
-        if (q) {
-          const hay = `${row.log_id} ${row.nama_security} ${row.ekspedisi} ${row.no_pol} ${row.jumlah_paket}`.toLowerCase();
-          if (!hay.includes(q)) return false;
-        }
-        return true;
+      ['filterPickupKurir', 'filterReturKurir'].forEach((id) => {
+        const sel = document.getElementById(id);
+        const cur = sel.value;
+        sel.innerHTML = '<option value="">Semua Kurir</option>' + allKurirNames.map((n) =>
+          `<option value="${escapeAttr(n)}">${escapeHtml(n)}</option>`
+        ).join('');
+        sel.value = cur;
       });
+    }
 
-      const tbody = document.getElementById('adminLogsBody');
-      const mobileCards = document.getElementById('adminLogsMobileCards');
+    function renderPaketTableAndCards(rows, bodyId, mobileId, emptyText) {
+      const tbody = document.getElementById(bodyId);
+      const mobile = document.getElementById(mobileId);
 
-      if (!filtered.length) {
-        tbody.innerHTML = '<tr><td colspan="8" class="py-5 text-center text-slate-400">Tidak ada laporan yang cocok.</td></tr>';
-        mobileCards.innerHTML = '<p class="py-5 text-center text-xs text-slate-400">Tidak ada laporan yang cocok.</p>';
+      if (!rows.length) {
+        tbody.innerHTML = `<tr><td colspan="8" class="py-5 text-center text-slate-400">${escapeHtml(emptyText)}</td></tr>`;
+        mobile.innerHTML = `<p class="py-5 text-center text-xs text-slate-400">${escapeHtml(emptyText)}</p>`;
         return;
       }
 
-      tbody.innerHTML = filtered.map((r) => {
+      tbody.innerHTML = rows.map((r) => {
         const editCount = r.edit_paket_count || 0;
         const editCell = editCount > 0
           ? `<span class="rounded bg-amber-500/15 px-2 py-0.5 text-[11px] font-semibold text-amber-300" title="${escapeAttr(r.edit_paket_log)}">${editCount}x edit</span>`
           : `<span class="text-slate-500">0x</span>`;
 
         const fotoCell = r.foto_url
-          ? `<button type="button" onclick="openPhotoModal('${escapeAttr(r.foto_url)}', '${escapeAttr(r.ekspedisi + ' (' + r.log_id + ')')}', '${escapeAttr(r.timestamp + ' • Petugas: ' + r.nama_security + ' • NoPol: ' + (r.no_pol || '-'))}')"
+          ? `<button type="button" onclick="openSinglePhotoModal('${escapeAttr(r.foto_url)}', '${escapeAttr(r.ekspedisi + ' (' + r.log_id + ')')}', '${escapeAttr(r.timestamp + ' • Petugas: ' + r.nama_security + ' • NoPol: ' + (r.no_pol || '-'))}')"
               class="rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 text-[11px] font-semibold text-emerald-300 hover:bg-emerald-500/20 transition whitespace-nowrap">
               Lihat Foto
             </button>`
@@ -1319,14 +1907,14 @@
         `;
       }).join('');
 
-      mobileCards.innerHTML = filtered.map((r) => {
+      mobile.innerHTML = rows.map((r) => {
         const editCount = r.edit_paket_count || 0;
         const editBadge = editCount > 0
           ? `<span class="rounded bg-amber-500/15 px-2 py-0.5 text-[10px] font-semibold text-amber-300">${editCount}x edit</span>`
           : `<span class="rounded bg-slate-800 px-2 py-0.5 text-[10px] text-slate-400">0x edit</span>`;
 
         const fotoBtn = r.foto_url
-          ? `<button type="button" onclick="openPhotoModal('${escapeAttr(r.foto_url)}', '${escapeAttr(r.ekspedisi + ' (' + r.log_id + ')')}', '${escapeAttr(r.timestamp + ' • Petugas: ' + r.nama_security + ' • NoPol: ' + (r.no_pol || '-'))}')"
+          ? `<button type="button" onclick="openSinglePhotoModal('${escapeAttr(r.foto_url)}', '${escapeAttr(r.ekspedisi + ' (' + r.log_id + ')')}', '${escapeAttr(r.timestamp + ' • Petugas: ' + r.nama_security + ' • NoPol: ' + (r.no_pol || '-'))}')"
               class="rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3 py-1.5 text-xs font-semibold text-emerald-300 hover:bg-emerald-500/20 transition">
               Lihat Foto
             </button>`
@@ -1352,6 +1940,177 @@
           </div>
         `;
       }).join('');
+    }
+
+    function renderAdminPickup() {
+      const q = (document.getElementById('filterPickupSearch').value || '').toLowerCase().trim();
+      const kurir = document.getElementById('filterPickupKurir').value;
+      const dateVal = document.getElementById('filterPickupDate').value;
+
+      const filtered = adminCache.logs.filter((r) => {
+        if (kurir && r.ekspedisi !== kurir) return false;
+        if (dateVal && r.dateStr !== dateVal) return false;
+        if (q) {
+          const hay = `${r.log_id} ${r.nama_security} ${r.ekspedisi} ${r.no_pol} ${r.jumlah_paket}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      renderPaketTableAndCards(filtered, 'adminPickupBody', 'adminPickupMobile', 'Tidak ada data Pickup yang cocok.');
+    }
+
+    function renderAdminRetur() {
+      const q = (document.getElementById('filterReturSearch').value || '').toLowerCase().trim();
+      const kurir = document.getElementById('filterReturKurir').value;
+      const dateVal = document.getElementById('filterReturDate').value;
+
+      const filtered = adminCache.retur_logs.filter((r) => {
+        if (kurir && r.ekspedisi !== kurir) return false;
+        if (dateVal && r.dateStr !== dateVal) return false;
+        if (q) {
+          const hay = `${r.log_id} ${r.nama_security} ${r.ekspedisi} ${r.no_pol} ${r.jumlah_paket}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      renderPaketTableAndCards(filtered, 'adminReturBody', 'adminReturMobile', 'Tidak ada data Retur yang cocok.');
+    }
+
+    function renderAdminPiket() {
+      const q = (document.getElementById('filterPiketSearch').value || '').toLowerCase().trim();
+      const dateVal = document.getElementById('filterPiketDate').value;
+
+      const filtered = adminCache.piket_logs.filter((r) => {
+        if (dateVal && r.dateStr !== dateVal) return false;
+        if (q) {
+          const hay = `${r.piket_id} ${r.nama_security} ${r.keterangan}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const wrap = document.getElementById('adminPiketList');
+      if (!filtered.length) {
+        wrap.innerHTML = '<p class="col-span-full py-6 text-center text-xs text-slate-400">Tidak ada laporan Piket Keliling yang cocok.</p>';
+        return;
+      }
+
+      wrap.innerHTML = filtered.map((r) => {
+        const urlsJson = escapeAttr(JSON.stringify(r.foto_urls || []));
+        return `
+          <div class="rounded-2xl border border-slate-800 bg-[#121826] p-4 space-y-2.5">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <span class="text-xs font-bold text-emerald-300">${escapeHtml(r.keterangan)}</span>
+                <p class="text-[11px] text-slate-400 mt-0.5">${escapeHtml(r.timestamp)} • ${escapeHtml(r.piket_id)}</p>
+              </div>
+              <button type="button" onclick='openMultiPhotoModal(${urlsJson}, "${escapeAttr(r.piket_id)}", "${escapeAttr(r.timestamp + " • Petugas: " + r.nama_security)}")'
+                class="shrink-0 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3 py-1.5 text-xs font-semibold text-emerald-300 hover:bg-emerald-500/20 transition">
+                Lihat Foto (${r.jumlah_foto})
+              </button>
+            </div>
+            <div class="flex items-center justify-between border-t border-slate-800/80 pt-2 text-xs text-slate-300">
+              <span>Petugas: <strong class="text-white">${escapeHtml(r.nama_security)}</strong></span>
+              <span>Total Foto: <strong class="text-white">${r.jumlah_foto} / ${MAX_PIKET_PHOTOS}</strong></span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderAdminRekap() {
+      const targetDate = document.getElementById('rekapDateInput').value || new Date().toISOString().slice(0, 10);
+
+      const dayPickup = adminCache.logs.filter((r) => r.dateStr === targetDate);
+      const dayRetur = adminCache.retur_logs.filter((r) => r.dateStr === targetDate);
+      const dayPiket = adminCache.piket_logs.filter((r) => r.dateStr === targetDate);
+
+      // 1. Rekap per Kurir
+      const kurirMap = {};
+      const ensureKurir = (name) => {
+        const k = name || 'Tanpa Kurir';
+        if (!kurirMap[k]) {
+          kurirMap[k] = { kurir: k, pickupCount: 0, pickupPaket: 0, returCount: 0, returPaket: 0 };
+        }
+        return kurirMap[k];
+      };
+
+      adminCache.kurir.forEach((k) => ensureKurir(k.nama_kurir));
+      dayPickup.forEach((r) => {
+        const item = ensureKurir(r.ekspedisi);
+        item.pickupCount += 1;
+        item.pickupPaket += parseInt(r.jumlah_paket || 0, 10) || 0;
+      });
+      dayRetur.forEach((r) => {
+        const item = ensureKurir(r.ekspedisi);
+        item.returCount += 1;
+        item.returPaket += parseInt(r.jumlah_paket || 0, 10) || 0;
+      });
+
+      const kurirRows = Object.values(kurirMap).filter(
+        (x) => x.pickupCount > 0 || x.returCount > 0
+      );
+
+      const kurirBody = document.getElementById('rekapKurirBody');
+      if (!kurirRows.length) {
+        kurirBody.innerHTML = '<tr><td colspan="5" class="py-4 text-center text-slate-400">Belum ada transaksi kurir pada tanggal ini.</td></tr>';
+      } else {
+        kurirBody.innerHTML = kurirRows.map((x) => `
+          <tr>
+            <td class="py-2 pr-2 font-semibold text-white">${escapeHtml(x.kurir)}</td>
+            <td class="py-2 pr-2 text-right font-mono text-sky-300">${x.pickupCount}x</td>
+            <td class="py-2 pr-2 text-right font-bold text-white">${x.pickupPaket}</td>
+            <td class="py-2 pr-2 text-right font-mono text-amber-300">${x.returCount}x</td>
+            <td class="py-2 text-right font-bold text-white">${x.returPaket}</td>
+          </tr>
+        `).join('');
+      }
+
+      // 2. Rekap per Sekuriti
+      const secMap = {};
+      const ensureSec = (name) => {
+        const n = name || 'Petugas';
+        if (!secMap[n]) {
+          secMap[n] = { nama: n, pickupCount: 0, pickupPaket: 0, returCount: 0, returPaket: 0, piketCount: 0 };
+        }
+        return secMap[n];
+      };
+
+      adminCache.users
+        .filter((u) => String(u.role).toLowerCase() === 'security')
+        .forEach((u) => ensureSec(u.nama));
+
+      dayPickup.forEach((r) => {
+        const s = ensureSec(r.nama_security);
+        s.pickupCount += 1;
+        s.pickupPaket += parseInt(r.jumlah_paket || 0, 10) || 0;
+      });
+      dayRetur.forEach((r) => {
+        const s = ensureSec(r.nama_security);
+        s.returCount += 1;
+        s.returPaket += parseInt(r.jumlah_paket || 0, 10) || 0;
+      });
+      dayPiket.forEach((r) => {
+        const s = ensureSec(r.nama_security);
+        s.piketCount += 1;
+      });
+
+      const secBody = document.getElementById('rekapSecurityBody');
+      const secList = Object.values(secMap);
+      if (!secList.length) {
+        secBody.innerHTML = '<tr><td colspan="4" class="py-4 text-center text-slate-400">Belum ada data sekuriti.</td></tr>';
+      } else {
+        secBody.innerHTML = secList.map((s) => `
+          <tr>
+            <td class="py-2 pr-2 font-semibold text-white">${escapeHtml(s.nama)}</td>
+            <td class="py-2 pr-2 text-right text-sky-300">${s.pickupCount}x <span class="text-slate-400">(${s.pickupPaket} pkt)</span></td>
+            <td class="py-2 pr-2 text-right text-amber-300">${s.returCount}x <span class="text-slate-400">(${s.returPaket} pkt)</span></td>
+            <td class="py-2 text-right font-semibold text-emerald-300">${s.piketCount}x</td>
+          </tr>
+        `).join('');
+      }
     }
 
     function renderAdminUsers() {
