@@ -363,7 +363,6 @@
             <p class="text-[11px] text-slate-500 mt-1">Otomatis diawali penulisan <span class="text-slate-300">Piket Keliling</span> saat disimpan.</p>
           </div>
 
-          <!-- Progress Bar Upload Multi-Foto Piket Keliling -->
           <div id="piketUploadProgressBox" class="hidden rounded-xl border border-emerald-500/30 bg-[#0b0f17] p-3 space-y-1.5">
             <div class="flex items-center justify-between text-xs">
               <span id="piketProgressText" class="font-medium text-emerald-300">Menyiapkan upload...</span>
@@ -557,7 +556,7 @@
           <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
             <div>
               <h3 class="text-sm font-bold text-white">Laporan Rekapitulasi (Hari Ini / Rentang Tanggal)</h3>
-              <p class="text-xs text-slate-400">Rincian frekuensi &amp; total paket per kurir serta detail kurir &amp; paket per laporan tiap sekuriti</p>
+              <p class="text-xs text-slate-400">Rincian frekuensi &amp; total paket per kurir serta aktivitas sekuriti yang bertugas pada periode terpilih</p>
             </div>
 
             <div class="flex flex-wrap items-center gap-2">
@@ -605,9 +604,9 @@
           </div>
         </div>
 
-        <!-- Card Rekap per Nama Sekuriti (Detail Kurir & Paket Tiap Laporan) -->
+        <!-- Card Rekap per Nama Sekuriti -->
         <div class="rounded-2xl border border-slate-800 bg-[#121826] p-4 sm:p-5 space-y-3">
-          <h4 class="text-sm font-bold text-emerald-300">Rekap per Nama Sekuriti (Detail Kurir &amp; Paket per Laporan)</h4>
+          <h4 class="text-sm font-bold text-emerald-300">Rekap per Nama Sekuriti (Aktif di Periode Terpilih)</h4>
           <div id="rekapSecurityDetailList" class="space-y-3"></div>
         </div>
       </div>
@@ -694,7 +693,7 @@
         <div class="flex items-center justify-between gap-2">
           <span class="text-[11px] text-slate-400">Klik foto untuk layar penuh</span>
           <a id="photoModalDriveLink" href="#" target="_blank" rel="noopener noreferrer"
-            class="rounded-xl border border-sky-500/40 bg-sky-500/10 px-3.5 py-2 text-xs font-semibold text-sky-300 hover:bg-sky-500/20 transition">
+            class="hidden rounded-xl border border-sky-500/40 bg-sky-500/10 px-3.5 py-2 text-xs font-semibold text-sky-300 hover:bg-sky-500/20 transition">
             Buka di Google Drive ↗
           </a>
         </div>
@@ -728,7 +727,7 @@
         <div class="flex items-center justify-between gap-2">
           <span class="text-[11px] text-slate-400">Geser kiri/kanan atau klik foto untuk Full Screen</span>
           <a id="slideDriveLink" href="#" target="_blank" rel="noopener noreferrer"
-            class="rounded-xl border border-sky-500/40 bg-sky-500/10 px-3 py-1.5 text-xs font-semibold text-sky-300 hover:bg-sky-500/20 transition">
+            class="hidden rounded-xl border border-sky-500/40 bg-sky-500/10 px-3 py-1.5 text-xs font-semibold text-sky-300 hover:bg-sky-500/20 transition">
             Buka Foto Ini di Drive ↗
           </a>
         </div>
@@ -1784,6 +1783,10 @@
       return id ? `https://drive.google.com/thumbnail?id=${id}&sz=w1600` : url;
     }
 
+    function isAdminSession() {
+      return session && String(session.role).toLowerCase() === 'admin';
+    }
+
     function openSinglePhotoModal(fotoUrl, title, subtitle) {
       if (!fotoUrl) return showAlert('Tidak ada lampiran foto.', 'info');
       document.getElementById('singlePhotoBox').classList.remove('hidden');
@@ -1792,7 +1795,15 @@
       document.getElementById('photoModalTitle').textContent = title || 'Bukti Foto';
       document.getElementById('photoModalSub').textContent = subtitle || '';
       document.getElementById('photoModalImg').src = driveThumbUrl(fotoUrl);
-      document.getElementById('photoModalDriveLink').href = fotoUrl;
+
+      const driveLink = document.getElementById('photoModalDriveLink');
+      if (isAdminSession()) {
+        driveLink.href = fotoUrl;
+        driveLink.classList.remove('hidden');
+      } else {
+        driveLink.href = '#';
+        driveLink.classList.add('hidden');
+      }
 
       const modal = document.getElementById('photoViewerModal');
       modal.classList.remove('hidden');
@@ -1824,7 +1835,15 @@
       const curUrl = slideUrls[slideIndex];
       document.getElementById('slideMainImg').src = driveThumbUrl(curUrl);
       document.getElementById('slideCounterBadge').textContent = `${slideIndex + 1} / ${slideUrls.length}`;
-      document.getElementById('slideDriveLink').href = curUrl;
+
+      const slideDriveLink = document.getElementById('slideDriveLink');
+      if (isAdminSession()) {
+        slideDriveLink.href = curUrl;
+        slideDriveLink.classList.remove('hidden');
+      } else {
+        slideDriveLink.href = '#';
+        slideDriveLink.classList.add('hidden');
+      }
 
       const strip = document.getElementById('slideThumbStrip');
       strip.innerHTML = slideUrls.map((u, idx) => {
@@ -2275,7 +2294,7 @@
         `).join('');
       }
 
-      // 2. Rekap per Nama Sekuriti (Kurir yang ditangani & paket per sekali laporan)
+      // 2. Rekap per Nama Sekuriti (Hanya yang punya aktivitas di periode terpilih)
       const secMap = {};
       const ensureSec = (name) => {
         const n = name || 'Petugas';
@@ -2284,17 +2303,13 @@
             nama: n,
             pickupItems: [],
             returItems: [],
-            piketCount: 0,
+            piketItems: [],
             totalPickupPaket: 0,
             totalReturPaket: 0
           };
         }
         return secMap[n];
       };
-
-      adminCache.users
-        .filter((u) => String(u.role).toLowerCase() === 'security')
-        .forEach((u) => ensureSec(u.nama));
 
       rangePickup.forEach((r) => {
         const s = ensureSec(r.nama_security);
@@ -2320,18 +2335,23 @@
 
       rangePiket.forEach((r) => {
         const s = ensureSec(r.nama_security);
-        s.piketCount += 1;
+        s.piketItems.push({
+          waktu: r.timestamp,
+          jumlahFoto: r.jumlah_foto
+        });
       });
 
-      const secList = Object.values(secMap);
-      const secContainer = document.getElementById('rekapSecurityDetailList');
+      const activeSecList = Object.values(secMap).filter(
+        (s) => s.pickupItems.length > 0 || s.returItems.length > 0 || s.piketItems.length > 0
+      );
 
-      if (!secList.length) {
-        secContainer.innerHTML = '<p class="py-4 text-center text-xs text-slate-400">Belum ada data sekuriti.</p>';
+      const secContainer = document.getElementById('rekapSecurityDetailList');
+      if (!activeSecList.length) {
+        secContainer.innerHTML = '<p class="py-4 text-center text-xs text-slate-400">Tidak ada aktivitas sekuriti pada tanggal/rentang tanggal ini.</p>';
         return;
       }
 
-      secContainer.innerHTML = secList.map((s) => {
+      secContainer.innerHTML = activeSecList.map((s) => {
         const kurirHandled = [...new Set([
           ...s.pickupItems.map((i) => `${i.kurir} (Pickup)`),
           ...s.returItems.map((i) => `${i.kurir} (Retur)`)
@@ -2349,6 +2369,12 @@
             ).join(' ')
           : '<span class="text-[11px] text-slate-500">Tidak ada retur</span>';
 
+        const piketDetailHtml = s.piketItems.length
+          ? s.piketItems.map((it) =>
+              `<span class="inline-block rounded bg-emerald-500/10 border border-emerald-500/25 px-2 py-0.5 text-[11px] text-emerald-200">Upload: <strong>${escapeHtml(it.waktu)}</strong> (${escapeHtml(it.jumlahFoto)} foto)</span>`
+            ).join(' ')
+          : '<span class="text-[11px] text-slate-500">Tidak ada Piket Keliling</span>';
+
         return `
           <div class="rounded-xl border border-slate-800 bg-[#0b0f17] p-3.5 space-y-2.5">
             <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800/80 pb-2">
@@ -2361,7 +2387,7 @@
               <div class="flex flex-wrap gap-1.5 text-[11px]">
                 <span class="rounded bg-sky-500/15 px-2 py-0.5 font-semibold text-sky-300">Pickup: ${s.pickupItems.length}x (${s.totalPickupPaket} pkt)</span>
                 <span class="rounded bg-amber-500/15 px-2 py-0.5 font-semibold text-amber-300">Retur: ${s.returItems.length}x (${s.totalReturPaket} pkt)</span>
-                <span class="rounded bg-emerald-500/15 px-2 py-0.5 font-semibold text-emerald-300">Piket Keliling: ${s.piketCount}x</span>
+                <span class="rounded bg-emerald-500/15 px-2 py-0.5 font-semibold text-emerald-300">Piket Keliling: ${s.piketItems.length}x</span>
               </div>
             </div>
 
@@ -2373,6 +2399,10 @@
               <div>
                 <span class="text-[11px] font-semibold text-slate-400 mr-1.5">Rincian Paket per Laporan Retur:</span>
                 <div class="mt-1 flex flex-wrap gap-1.5">${returDetailHtml}</div>
+              </div>
+              <div>
+                <span class="text-[11px] font-semibold text-slate-400 mr-1.5">Waktu Upload Piket Keliling:</span>
+                <div class="mt-1 flex flex-wrap gap-1.5">${piketDetailHtml}</div>
               </div>
             </div>
           </div>
