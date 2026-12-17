@@ -42,11 +42,41 @@
     }
     input[type="date"] {
       color-scheme: dark;
+      position: relative;
+      padding-right: 2.25rem;
     }
     input[type="date"]::-webkit-calendar-picker-indicator {
-      filter: invert(1) brightness(1.6);
-      opacity: 0.95;
+      opacity: 0;
+      width: 1.75rem;
+      height: 100%;
+      position: absolute;
+      right: 0;
+      top: 0;
       cursor: pointer;
+    }
+    .date-field-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+    .date-picker-btn {
+      position: absolute;
+      right: 0.55rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #f8fafc;
+      pointer-events: auto;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.15rem;
+      border-radius: 0.35rem;
+      transition: color 0.15s ease, background-color 0.15s ease;
+    }
+    .date-picker-btn:hover {
+      color: #38bdf8;
+      background-color: rgba(255, 255, 255, 0.08);
     }
   </style>
 </head>
@@ -498,13 +528,27 @@
               <span class="text-xs text-slate-400">Rentang Tanggal:</span>
               <div class="flex items-center gap-1.5">
                 <label for="filterPickupStartDate" class="text-[11px] text-slate-400">Dari</label>
-                <input id="filterPickupStartDate" onchange="renderAdminPickup()" type="date"
-                  class="rounded-xl border border-slate-700 bg-[#0b0f17] px-2.5 py-1.5 text-xs text-white focus:border-sky-400 focus:outline-none" />
+                <div class="date-field-wrap">
+                  <input id="filterPickupStartDate" onchange="renderAdminPickup()" type="date"
+                    class="rounded-xl border border-slate-700 bg-[#0b0f17] px-2.5 py-1.5 text-xs text-white focus:border-sky-400 focus:outline-none" />
+                  <button type="button" onclick="openDatePickerById('filterPickupStartDate')" aria-label="Buka Kalender Dari" class="date-picker-btn">
+                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <rect x="3" y="4" width="18" height="18" rx="2" /><line x1="16" y1="2" x2="16" y2="6" /><line x1="8" y1="2" x2="8" y2="6" /><line x1="3" y1="10" x2="21" y2="10" />
+                    </svg>
+                  </button>
+                </div>
               </div>
               <div class="flex items-center gap-1.5">
                 <label for="filterPickupEndDate" class="text-[11px] text-slate-400">Sampai</label>
-                <input id="filterPickupEndDate" onchange="renderAdminPickup()" type="date"
-                  class="rounded-xl border border-slate-700 bg-[#0b0f17] px-2.5 py-1.5 text-xs text-white focus:border-sky-400 focus:outline-none" />
+                <div class="date-field-wrap">
+                  <input id="filterPickupEndDate" onchange="renderAdminPickup()" type="date"
+                    class="rounded-xl border border-slate-700 bg-[#0b0f17] px-2.5 py-1.5 text-xs text-white focus:border-sky-400 focus:outline-none" />
+                  <button type="button" onclick="openDatePickerById('filterPickupEndDate')" aria-label="Buka Kalender Sampai" class="date-picker-btn">
+                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <rect x="3" y="4" width="18" height="18" rx="2" /><line x1="16" y1="2" x2="16" y2="6" /><line x1="8" y1="2" x2="8" y2="6" /><line x1="3" y1="10" x2="21" y2="10" />
+                    </svg>
+                  </button>
+                </div>
               </div>
               <button type="button" onclick="resetAdminTabDateToToday('pickup')"
                 class="rounded-lg border border-sky-500/40 bg-sky-500/15 px-2.5 py-1.5 text-[11px] font-semibold text-sky-300 hover:bg-sky-500/25 transition">
@@ -571,13 +615,27 @@
               <span class="text-xs text-slate-400">Rentang Tanggal:</span>
               <div class="flex items-center gap-1.5">
                 <label for="filterReturStartDate" class="text-[11px] text-slate-400">Dari</label>
-                <input id="filterReturStartDate" onchange="renderAdminRetur()" type="date"
-                  class="rounded-xl border border-slate-700 bg-[#0b0f17] px-2.5 py-1.5 text-xs text-white focus:border-sky-400 focus:outline-none" />
+                <div class="date-field-wrap">
+                  <input id="filterReturStartDate" onchange="renderAdminRetur()" type="date"
+                    class="rounded-xl border border-slate-700 bg-[#0b0f17] px-2.5 py-1.5 text-xs text-white focus:border-sky-400 focus:outline-none" />
+                  <button type="button" onclick="openDatePickerById('filterReturStartDate')" aria-label="Buka Kalender Dari" class="date-picker-btn">
+                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <rect x="3" y="4" width="18" height="18" rx="2" /><line x1="16" y1="2" x2="16" y2="6" /><line x1="8" y1="2" x2="8" y2="6" /><line x1="3" y1="10" x2="21" y2="10" />
+                    </svg>
+                  </button>
+                </div>
               </div>
               <div class="flex items-center gap-1.5">
                 <label for="filterReturEndDate" class="text-[11px] text-slate-400">Sampai</label>
-                <input id="filterReturEndDate" onchange="renderAdminRetur()" type="date"
-                  class="rounded-xl border border-slate-700 bg-[#0b0f17] px-2.5 py-1.5 text-xs text-white focus:border-sky-400 focus:outline-none" />
+                <div class="date-field-wrap">
+                  <input id="filterReturEndDate" onchange="renderAdminRetur()" type="date"
+                    class="rounded-xl border border-slate-700 bg-[#0b0f17] px-2.5 py-1.5 text-xs text-white focus:border-sky-400 focus:outline-none" />
+                  <button type="button" onclick="openDatePickerById('filterReturEndDate')" aria-label="Buka Kalender Sampai" class="date-picker-btn">
+                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <rect x="3" y="4" width="18" height="18" rx="2" /><line x1="16" y1="2" x2="16" y2="6" /><line x1="8" y1="2" x2="8" y2="6" /><line x1="3" y1="10" x2="21" y2="10" />
+                    </svg>
+                  </button>
+                </div>
               </div>
               <button type="button" onclick="resetAdminTabDateToToday('retur')"
                 class="rounded-lg border border-amber-500/40 bg-amber-500/15 px-2.5 py-1.5 text-[11px] font-semibold text-amber-300 hover:bg-amber-500/25 transition">
@@ -634,13 +692,27 @@
               <span class="text-xs text-slate-400">Rentang Tanggal:</span>
               <div class="flex items-center gap-1.5">
                 <label for="filterPiketStartDate" class="text-[11px] text-slate-400">Dari</label>
-                <input id="filterPiketStartDate" onchange="renderAdminPiket()" type="date"
-                  class="rounded-xl border border-slate-700 bg-[#0b0f17] px-2.5 py-1.5 text-xs text-white focus:border-sky-400 focus:outline-none" />
+                <div class="date-field-wrap">
+                  <input id="filterPiketStartDate" onchange="renderAdminPiket()" type="date"
+                    class="rounded-xl border border-slate-700 bg-[#0b0f17] px-2.5 py-1.5 text-xs text-white focus:border-sky-400 focus:outline-none" />
+                  <button type="button" onclick="openDatePickerById('filterPiketStartDate')" aria-label="Buka Kalender Dari" class="date-picker-btn">
+                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <rect x="3" y="4" width="18" height="18" rx="2" /><line x1="16" y1="2" x2="16" y2="6" /><line x1="8" y1="2" x2="8" y2="6" /><line x1="3" y1="10" x2="21" y2="10" />
+                    </svg>
+                  </button>
+                </div>
               </div>
               <div class="flex items-center gap-1.5">
                 <label for="filterPiketEndDate" class="text-[11px] text-slate-400">Sampai</label>
-                <input id="filterPiketEndDate" onchange="renderAdminPiket()" type="date"
-                  class="rounded-xl border border-slate-700 bg-[#0b0f17] px-2.5 py-1.5 text-xs text-white focus:border-sky-400 focus:outline-none" />
+                <div class="date-field-wrap">
+                  <input id="filterPiketEndDate" onchange="renderAdminPiket()" type="date"
+                    class="rounded-xl border border-slate-700 bg-[#0b0f17] px-2.5 py-1.5 text-xs text-white focus:border-sky-400 focus:outline-none" />
+                  <button type="button" onclick="openDatePickerById('filterPiketEndDate')" aria-label="Buka Kalender Sampai" class="date-picker-btn">
+                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <rect x="3" y="4" width="18" height="18" rx="2" /><line x1="16" y1="2" x2="16" y2="6" /><line x1="8" y1="2" x2="8" y2="6" /><line x1="3" y1="10" x2="21" y2="10" />
+                    </svg>
+                  </button>
+                </div>
               </div>
               <button type="button" onclick="resetAdminTabDateToToday('piket')"
                 class="rounded-lg border border-emerald-500/40 bg-emerald-500/15 px-2.5 py-1.5 text-[11px] font-semibold text-emerald-300 hover:bg-emerald-500/25 transition">
@@ -678,13 +750,27 @@
               </button>
               <div class="flex items-center gap-1.5">
                 <label for="rekapStartDate" class="text-xs text-slate-400">Dari:</label>
-                <input id="rekapStartDate" onchange="renderAdminRekap()" type="date"
-                  class="rounded-xl border border-slate-700 bg-[#0b0f17] px-2.5 py-1.5 text-xs text-white focus:border-sky-400 focus:outline-none" />
+                <div class="date-field-wrap">
+                  <input id="rekapStartDate" onchange="renderAdminRekap()" type="date"
+                    class="rounded-xl border border-slate-700 bg-[#0b0f17] px-2.5 py-1.5 text-xs text-white focus:border-sky-400 focus:outline-none" />
+                  <button type="button" onclick="openDatePickerById('rekapStartDate')" aria-label="Buka Kalender Dari" class="date-picker-btn">
+                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <rect x="3" y="4" width="18" height="18" rx="2" /><line x1="16" y1="2" x2="16" y2="6" /><line x1="8" y1="2" x2="8" y2="6" /><line x1="3" y1="10" x2="21" y2="10" />
+                    </svg>
+                  </button>
+                </div>
               </div>
               <div class="flex items-center gap-1.5">
                 <label for="rekapEndDate" class="text-xs text-slate-400">Sampai:</label>
-                <input id="rekapEndDate" onchange="renderAdminRekap()" type="date"
-                  class="rounded-xl border border-slate-700 bg-[#0b0f17] px-2.5 py-1.5 text-xs text-white focus:border-sky-400 focus:outline-none" />
+                <div class="date-field-wrap">
+                  <input id="rekapEndDate" onchange="renderAdminRekap()" type="date"
+                    class="rounded-xl border border-slate-700 bg-[#0b0f17] px-2.5 py-1.5 text-xs text-white focus:border-sky-400 focus:outline-none" />
+                  <button type="button" onclick="openDatePickerById('rekapEndDate')" aria-label="Buka Kalender Sampai" class="date-picker-btn">
+                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <rect x="3" y="4" width="18" height="18" rx="2" /><line x1="16" y1="2" x2="16" y2="6" /><line x1="8" y1="2" x2="8" y2="6" /><line x1="3" y1="10" x2="21" y2="10" />
+                    </svg>
+                  </button>
+                </div>
               </div>
             </div>
           </div>
@@ -972,6 +1058,19 @@
       await deferredInstallPrompt.userChoice;
       deferredInstallPrompt = null;
       document.getElementById('btnInstallPwa').classList.add('hidden');
+    }
+
+    function openDatePickerById(inputId) {
+      const el = document.getElementById(inputId);
+      if (!el) return;
+      try {
+        if (typeof el.showPicker === 'function') {
+          el.showPicker();
+          return;
+        }
+      } catch (_) {}
+      el.focus();
+      el.click();
     }
 
     function getLocalTodayIso() {
