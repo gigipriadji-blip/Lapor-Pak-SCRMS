@@ -40,6 +40,14 @@
     .mirror-front {
       transform: scaleX(-1);
     }
+    input[type="date"] {
+      color-scheme: dark;
+    }
+    input[type="date"]::-webkit-calendar-picker-indicator {
+      filter: invert(1) brightness(1.6);
+      opacity: 0.95;
+      cursor: pointer;
+    }
   </style>
 </head>
 <body class="min-h-screen antialiased selection:bg-sky-500/30">
@@ -342,23 +350,23 @@
               </button>
             </div>
 
-            <!-- Toggle Orientasi Piket Keliling (Default: Portrait) -->
+            <!-- Toggle Orientasi Piket Keliling -->
             <div class="flex items-center justify-between gap-2 rounded-xl border border-slate-800 bg-[#121826] px-3 py-2">
               <span class="text-[11px] font-medium text-slate-300">Orientasi Foto Berikutnya:</span>
               <div class="inline-flex rounded-lg bg-[#0b0f17] p-0.5 border border-slate-700">
                 <button type="button" id="piketOrientPortrait" onclick="setPiketOrientation('portrait')"
-                  class="rounded-md px-2.5 py-1 text-[11px] font-bold bg-emerald-500 text-slate-950 transition">
+                  class="rounded-md px-2.5 py-1 text-[11px] font-semibold text-slate-400 hover:text-white transition">
                   Portrait
                 </button>
                 <button type="button" id="piketOrientLandscape" onclick="setPiketOrientation('landscape')"
-                  class="rounded-md px-2.5 py-1 text-[11px] font-semibold text-slate-400 hover:text-white transition">
+                  class="rounded-md px-2.5 py-1 text-[11px] font-bold bg-emerald-500 text-slate-950 transition">
                   Landscape
                 </button>
               </div>
             </div>
 
             <div id="piketCameraStage" class="hidden space-y-2.5">
-              <div id="piketCameraFrame" class="relative mx-auto overflow-hidden rounded-xl border border-emerald-500/40 bg-black aspect-[3/4] max-w-[280px] w-full transition-all">
+              <div id="piketCameraFrame" class="relative mx-auto overflow-hidden rounded-xl border border-emerald-500/40 bg-black aspect-[4/3] w-full transition-all">
                 <video id="piketCameraVideo" autoplay playsinline muted class="h-full w-full object-cover"></video>
                 <div class="absolute top-2 left-2 right-2 flex items-center justify-between gap-1">
                   <span id="piketCameraLabel" class="rounded-lg bg-black/75 px-2 py-1 text-[10px] font-bold text-emerald-300 backdrop-blur">
@@ -476,15 +484,39 @@
           </div>
         </div>
 
-        <div class="rounded-2xl border border-slate-800 bg-[#121826] p-4 grid grid-cols-1 md:grid-cols-3 gap-3">
-          <input id="filterPickupSearch" oninput="renderAdminPickup()" type="text" placeholder="Cari sekuriti / no pol / ID..."
-            class="rounded-xl border border-slate-700 bg-[#0b0f17] px-3 py-2 text-xs text-white focus:border-sky-400 focus:outline-none" />
-          <select id="filterPickupKurir" onchange="renderAdminPickup()"
-            class="rounded-xl border border-slate-700 bg-[#0b0f17] px-3 py-2 text-xs text-white focus:border-sky-400 focus:outline-none">
-            <option value="">Semua Kurir</option>
-          </select>
-          <input id="filterPickupDate" onchange="renderAdminPickup()" type="date"
-            class="rounded-xl border border-slate-700 bg-[#0b0f17] px-3 py-2 text-xs text-white focus:border-sky-400 focus:outline-none" />
+        <div class="rounded-2xl border border-slate-800 bg-[#121826] p-4 space-y-3">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <input id="filterPickupSearch" oninput="renderAdminPickup()" type="text" placeholder="Cari sekuriti / no pol / ID..."
+              class="rounded-xl border border-slate-700 bg-[#0b0f17] px-3 py-2 text-xs text-white focus:border-sky-400 focus:outline-none" />
+            <select id="filterPickupKurir" onchange="renderAdminPickup()"
+              class="rounded-xl border border-slate-700 bg-[#0b0f17] px-3 py-2 text-xs text-white focus:border-sky-400 focus:outline-none">
+              <option value="">Semua Kurir</option>
+            </select>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-slate-800/80">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs text-slate-400">Rentang Tanggal:</span>
+              <div class="flex items-center gap-1.5">
+                <label for="filterPickupStartDate" class="text-[11px] text-slate-400">Dari</label>
+                <input id="filterPickupStartDate" onchange="renderAdminPickup()" type="date"
+                  class="rounded-xl border border-slate-700 bg-[#0b0f17] px-2.5 py-1.5 text-xs text-white focus:border-sky-400 focus:outline-none" />
+              </div>
+              <div class="flex items-center gap-1.5">
+                <label for="filterPickupEndDate" class="text-[11px] text-slate-400">Sampai</label>
+                <input id="filterPickupEndDate" onchange="renderAdminPickup()" type="date"
+                  class="rounded-xl border border-slate-700 bg-[#0b0f17] px-2.5 py-1.5 text-xs text-white focus:border-sky-400 focus:outline-none" />
+              </div>
+              <button type="button" onclick="resetAdminTabDateToToday('pickup')"
+                class="rounded-lg border border-sky-500/40 bg-sky-500/15 px-2.5 py-1.5 text-[11px] font-semibold text-sky-300 hover:bg-sky-500/25 transition">
+                Hari Ini
+              </button>
+              <button type="button" onclick="clearAdminTabDateRange('pickup')"
+                class="rounded-lg border border-slate-700 bg-[#0b0f17] px-2.5 py-1.5 text-[11px] font-medium text-slate-400 hover:text-white transition">
+                Semua Tanggal
+              </button>
+            </div>
+            <span id="pickupDateStatus" class="text-[11px] text-sky-300">-</span>
+          </div>
         </div>
 
         <div id="adminPickupMobile" class="space-y-2.5 md:hidden"></div>
@@ -525,15 +557,39 @@
           </div>
         </div>
 
-        <div class="rounded-2xl border border-slate-800 bg-[#121826] p-4 grid grid-cols-1 md:grid-cols-3 gap-3">
-          <input id="filterReturSearch" oninput="renderAdminRetur()" type="text" placeholder="Cari sekuriti / no pol / ID..."
-            class="rounded-xl border border-slate-700 bg-[#0b0f17] px-3 py-2 text-xs text-white focus:border-sky-400 focus:outline-none" />
-          <select id="filterReturKurir" onchange="renderAdminRetur()"
-            class="rounded-xl border border-slate-700 bg-[#0b0f17] px-3 py-2 text-xs text-white focus:border-sky-400 focus:outline-none">
-            <option value="">Semua Kurir</option>
-          </select>
-          <input id="filterReturDate" onchange="renderAdminRetur()" type="date"
-            class="rounded-xl border border-slate-700 bg-[#0b0f17] px-3 py-2 text-xs text-white focus:border-sky-400 focus:outline-none" />
+        <div class="rounded-2xl border border-slate-800 bg-[#121826] p-4 space-y-3">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <input id="filterReturSearch" oninput="renderAdminRetur()" type="text" placeholder="Cari sekuriti / no pol / ID..."
+              class="rounded-xl border border-slate-700 bg-[#0b0f17] px-3 py-2 text-xs text-white focus:border-sky-400 focus:outline-none" />
+            <select id="filterReturKurir" onchange="renderAdminRetur()"
+              class="rounded-xl border border-slate-700 bg-[#0b0f17] px-3 py-2 text-xs text-white focus:border-sky-400 focus:outline-none">
+              <option value="">Semua Kurir</option>
+            </select>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-slate-800/80">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs text-slate-400">Rentang Tanggal:</span>
+              <div class="flex items-center gap-1.5">
+                <label for="filterReturStartDate" class="text-[11px] text-slate-400">Dari</label>
+                <input id="filterReturStartDate" onchange="renderAdminRetur()" type="date"
+                  class="rounded-xl border border-slate-700 bg-[#0b0f17] px-2.5 py-1.5 text-xs text-white focus:border-sky-400 focus:outline-none" />
+              </div>
+              <div class="flex items-center gap-1.5">
+                <label for="filterReturEndDate" class="text-[11px] text-slate-400">Sampai</label>
+                <input id="filterReturEndDate" onchange="renderAdminRetur()" type="date"
+                  class="rounded-xl border border-slate-700 bg-[#0b0f17] px-2.5 py-1.5 text-xs text-white focus:border-sky-400 focus:outline-none" />
+              </div>
+              <button type="button" onclick="resetAdminTabDateToToday('retur')"
+                class="rounded-lg border border-amber-500/40 bg-amber-500/15 px-2.5 py-1.5 text-[11px] font-semibold text-amber-300 hover:bg-amber-500/25 transition">
+                Hari Ini
+              </button>
+              <button type="button" onclick="clearAdminTabDateRange('retur')"
+                class="rounded-lg border border-slate-700 bg-[#0b0f17] px-2.5 py-1.5 text-[11px] font-medium text-slate-400 hover:text-white transition">
+                Semua Tanggal
+              </button>
+            </div>
+            <span id="returDateStatus" class="text-[11px] text-amber-300">-</span>
+          </div>
         </div>
 
         <div id="adminReturMobile" class="space-y-2.5 md:hidden"></div>
@@ -570,11 +626,33 @@
           </div>
         </div>
 
-        <div class="rounded-2xl border border-slate-800 bg-[#121826] p-4 grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div class="rounded-2xl border border-slate-800 bg-[#121826] p-4 space-y-3">
           <input id="filterPiketSearch" oninput="renderAdminPiket()" type="text" placeholder="Cari nama sekuriti / keterangan / ID..."
-            class="rounded-xl border border-slate-700 bg-[#0b0f17] px-3 py-2 text-xs text-white focus:border-sky-400 focus:outline-none" />
-          <input id="filterPiketDate" onchange="renderAdminPiket()" type="date"
-            class="rounded-xl border border-slate-700 bg-[#0b0f17] px-3 py-2 text-xs text-white focus:border-sky-400 focus:outline-none" />
+            class="w-full rounded-xl border border-slate-700 bg-[#0b0f17] px-3 py-2 text-xs text-white focus:border-sky-400 focus:outline-none" />
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-slate-800/80">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs text-slate-400">Rentang Tanggal:</span>
+              <div class="flex items-center gap-1.5">
+                <label for="filterPiketStartDate" class="text-[11px] text-slate-400">Dari</label>
+                <input id="filterPiketStartDate" onchange="renderAdminPiket()" type="date"
+                  class="rounded-xl border border-slate-700 bg-[#0b0f17] px-2.5 py-1.5 text-xs text-white focus:border-sky-400 focus:outline-none" />
+              </div>
+              <div class="flex items-center gap-1.5">
+                <label for="filterPiketEndDate" class="text-[11px] text-slate-400">Sampai</label>
+                <input id="filterPiketEndDate" onchange="renderAdminPiket()" type="date"
+                  class="rounded-xl border border-slate-700 bg-[#0b0f17] px-2.5 py-1.5 text-xs text-white focus:border-sky-400 focus:outline-none" />
+              </div>
+              <button type="button" onclick="resetAdminTabDateToToday('piket')"
+                class="rounded-lg border border-emerald-500/40 bg-emerald-500/15 px-2.5 py-1.5 text-[11px] font-semibold text-emerald-300 hover:bg-emerald-500/25 transition">
+                Hari Ini
+              </button>
+              <button type="button" onclick="clearAdminTabDateRange('piket')"
+                class="rounded-lg border border-slate-700 bg-[#0b0f17] px-2.5 py-1.5 text-[11px] font-medium text-slate-400 hover:text-white transition">
+                Semua Tanggal
+              </button>
+            </div>
+            <span id="piketDateStatus" class="text-[11px] text-emerald-300">-</span>
+          </div>
         </div>
 
         <div id="adminPiketList" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
@@ -853,9 +931,9 @@
     let securityHistoryCache = [];
     let forcePinChangeMode = false;
 
-    // Orientasi Foto (Default: 'portrait' untuk Retur & Piket Keliling)
+    // Orientasi Foto (Retur default portrait, Piket Keliling default landscape)
     let returOrientation = 'portrait'; // 'portrait' | 'landscape'
-    let piketOrientation = 'landscape'; // default menjadi Landscape khusus Piket Keliling
+    let piketOrientation = 'landscape'; // 'portrait' | 'landscape'
 
     // State Kamera Pickup / Retur
     let paketStream = null;
@@ -915,6 +993,12 @@
 
     window.addEventListener('DOMContentLoaded', () => {
       const todayIso = getLocalTodayIso();
+      document.getElementById('filterPickupStartDate').value = todayIso;
+      document.getElementById('filterPickupEndDate').value = todayIso;
+      document.getElementById('filterReturStartDate').value = todayIso;
+      document.getElementById('filterReturEndDate').value = todayIso;
+      document.getElementById('filterPiketStartDate').value = todayIso;
+      document.getElementById('filterPiketEndDate').value = todayIso;
       document.getElementById('rekapStartDate').value = todayIso;
       document.getElementById('rekapEndDate').value = todayIso;
 
@@ -2088,7 +2172,7 @@
     }
 
     // =====================================================
-    // HALAMAN ADMIN: SUB-TAB TERPISAH & REKAP DETAIL
+    // HALAMAN ADMIN: DEFAULT HARI INI & RENTANG TANGGAL
     // =====================================================
     function switchAdminTab(tab) {
       const tabs = ['pickup', 'retur', 'piket', 'rekap', 'setting'];
@@ -2107,6 +2191,74 @@
       }
     }
 
+    function initAdminDatesToToday() {
+      const todayIso = getLocalTodayIso();
+      document.getElementById('filterPickupStartDate').value = todayIso;
+      document.getElementById('filterPickupEndDate').value = todayIso;
+      document.getElementById('filterReturStartDate').value = todayIso;
+      document.getElementById('filterReturEndDate').value = todayIso;
+      document.getElementById('filterPiketStartDate').value = todayIso;
+      document.getElementById('filterPiketEndDate').value = todayIso;
+      document.getElementById('rekapStartDate').value = todayIso;
+      document.getElementById('rekapEndDate').value = todayIso;
+    }
+
+    function resetAdminTabDateToToday(tab) {
+      const todayIso = getLocalTodayIso();
+      if (tab === 'pickup') {
+        document.getElementById('filterPickupStartDate').value = todayIso;
+        document.getElementById('filterPickupEndDate').value = todayIso;
+        renderAdminPickup();
+      } else if (tab === 'retur') {
+        document.getElementById('filterReturStartDate').value = todayIso;
+        document.getElementById('filterReturEndDate').value = todayIso;
+        renderAdminRetur();
+      } else if (tab === 'piket') {
+        document.getElementById('filterPiketStartDate').value = todayIso;
+        document.getElementById('filterPiketEndDate').value = todayIso;
+        renderAdminPiket();
+      }
+    }
+
+    function clearAdminTabDateRange(tab) {
+      if (tab === 'pickup') {
+        document.getElementById('filterPickupStartDate').value = '';
+        document.getElementById('filterPickupEndDate').value = '';
+        renderAdminPickup();
+      } else if (tab === 'retur') {
+        document.getElementById('filterReturStartDate').value = '';
+        document.getElementById('filterReturEndDate').value = '';
+        renderAdminRetur();
+      } else if (tab === 'piket') {
+        document.getElementById('filterPiketStartDate').value = '';
+        document.getElementById('filterPiketEndDate').value = '';
+        renderAdminPiket();
+      }
+    }
+
+    function normalizeDateRange(startElId, endElId) {
+      let startVal = document.getElementById(startElId).value;
+      let endVal = document.getElementById(endElId).value;
+      if (startVal && endVal && startVal > endVal) {
+        const tmp = startVal;
+        startVal = endVal;
+        endVal = tmp;
+      }
+      return { startVal, endVal };
+    }
+
+    function formatDateRangeLabel(startVal, endVal) {
+      const today = getLocalTodayIso();
+      if (startVal && endVal) {
+        if (startVal === today && endVal === today) return `Hari Ini (${today})`;
+        if (startVal === endVal) return `Tanggal: ${startVal}`;
+        return `Rentang: ${startVal} s.d. ${endVal}`;
+      }
+      if (startVal) return `Mulai: ${startVal}`;
+      if (endVal) return `Sampai: ${endVal}`;
+      return 'Semua Tanggal (Riwayat Lengkap)';
+    }
+
     async function loadAdminData() {
       try {
         const data = await apiPost({ action: 'get_admin_dashboard', admin_id: session.user_id });
@@ -2120,6 +2272,7 @@
           kurir: data.kurir || []
         };
 
+        initAdminDatesToToday();
         updateAdminStats();
         populateKurirFilters();
         renderAdminPickup();
@@ -2243,11 +2396,12 @@
     function renderAdminPickup() {
       const q = (document.getElementById('filterPickupSearch').value || '').toLowerCase().trim();
       const kurir = document.getElementById('filterPickupKurir').value;
-      const dateVal = document.getElementById('filterPickupDate').value;
+      const { startVal, endVal } = normalizeDateRange('filterPickupStartDate', 'filterPickupEndDate');
+      document.getElementById('pickupDateStatus').textContent = formatDateRangeLabel(startVal, endVal);
 
       const filtered = adminCache.logs.filter((r) => {
         if (kurir && r.ekspedisi !== kurir) return false;
-        if (dateVal && r.dateStr !== dateVal) return false;
+        if ((startVal || endVal) && !isDateInRange(r.dateStr, startVal, endVal)) return false;
         if (q) {
           const hay = `${r.log_id} ${r.nama_security} ${r.ekspedisi} ${r.no_pol} ${r.jumlah_paket}`.toLowerCase();
           if (!hay.includes(q)) return false;
@@ -2255,17 +2409,18 @@
         return true;
       });
 
-      renderPaketTableAndCards(filtered, 'adminPickupBody', 'adminPickupMobile', 'Tidak ada data Pickup yang cocok.');
+      renderPaketTableAndCards(filtered, 'adminPickupBody', 'adminPickupMobile', 'Tidak ada data Pickup pada tanggal/filter ini.');
     }
 
     function renderAdminRetur() {
       const q = (document.getElementById('filterReturSearch').value || '').toLowerCase().trim();
       const kurir = document.getElementById('filterReturKurir').value;
-      const dateVal = document.getElementById('filterReturDate').value;
+      const { startVal, endVal } = normalizeDateRange('filterReturStartDate', 'filterReturEndDate');
+      document.getElementById('returDateStatus').textContent = formatDateRangeLabel(startVal, endVal);
 
       const filtered = adminCache.retur_logs.filter((r) => {
         if (kurir && r.ekspedisi !== kurir) return false;
-        if (dateVal && r.dateStr !== dateVal) return false;
+        if ((startVal || endVal) && !isDateInRange(r.dateStr, startVal, endVal)) return false;
         if (q) {
           const hay = `${r.log_id} ${r.nama_security} ${r.ekspedisi} ${r.no_pol} ${r.jumlah_paket}`.toLowerCase();
           if (!hay.includes(q)) return false;
@@ -2273,15 +2428,16 @@
         return true;
       });
 
-      renderPaketTableAndCards(filtered, 'adminReturBody', 'adminReturMobile', 'Tidak ada data Retur yang cocok.');
+      renderPaketTableAndCards(filtered, 'adminReturBody', 'adminReturMobile', 'Tidak ada data Retur pada tanggal/filter ini.');
     }
 
     function renderAdminPiket() {
       const q = (document.getElementById('filterPiketSearch').value || '').toLowerCase().trim();
-      const dateVal = document.getElementById('filterPiketDate').value;
+      const { startVal, endVal } = normalizeDateRange('filterPiketStartDate', 'filterPiketEndDate');
+      document.getElementById('piketDateStatus').textContent = formatDateRangeLabel(startVal, endVal);
 
       const filtered = adminCache.piket_logs.filter((r) => {
-        if (dateVal && r.dateStr !== dateVal) return false;
+        if ((startVal || endVal) && !isDateInRange(r.dateStr, startVal, endVal)) return false;
         if (q) {
           const hay = `${r.piket_id} ${r.nama_security} ${r.keterangan}`.toLowerCase();
           if (!hay.includes(q)) return false;
@@ -2291,7 +2447,7 @@
 
       const wrap = document.getElementById('adminPiketList');
       if (!filtered.length) {
-        wrap.innerHTML = '<p class="col-span-full py-6 text-center text-xs text-slate-400">Tidak ada laporan Piket Keliling yang cocok.</p>';
+        wrap.innerHTML = '<p class="col-span-full py-6 text-center text-xs text-slate-400">Tidak ada laporan Piket Keliling pada tanggal/filter ini.</p>';
         return;
       }
 
@@ -2348,14 +2504,7 @@
     }
 
     function renderAdminRekap() {
-      let startDate = document.getElementById('rekapStartDate').value;
-      let endDate = document.getElementById('rekapEndDate').value;
-
-      if (startDate && endDate && startDate > endDate) {
-        const tmp = startDate;
-        startDate = endDate;
-        endDate = tmp;
-      }
+      const { startVal: startDate, endVal: endDate } = normalizeDateRange('rekapStartDate', 'rekapEndDate');
 
       const badge = document.getElementById('rekapPeriodBadge');
       if (startDate && endDate) {
