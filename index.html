@@ -232,7 +232,7 @@
             <button type="button" id="menuBtnPiket" onclick="switchSecurityMenu('piket')"
               class="rounded-xl border border-slate-700 bg-[#0b0f17] p-2.5 text-left transition active:scale-[0.98]">
               <span class="block text-[10px] font-bold text-emerald-400">OPSI C</span>
-              <span class="block text-xs font-bold text-white mt-0.5">Piket Keliling</span>
+              <span class="block text-xs font-bold text-white mt-0.5">Piket Umum</span>
               <span class="block text-[10px] text-slate-400 mt-0.5">Max 12 Foto</span>
             </button>
           </div>
@@ -357,10 +357,10 @@
         </form>
       </div>
 
-      <!-- MENU C: FORM PIKET KELILING (MAX 12 FOTO + ORIENTASI + PROGRESS BAR) -->
+      <!-- MENU C: FORM PIKET UMUM (MAX 12 FOTO + ORIENTASI + PROGRESS BAR) -->
       <div id="panelPiketForm" class="hidden rounded-2xl border border-slate-800 bg-[#121826] p-4 sm:p-5">
         <div class="mb-3">
-          <h3 class="text-sm sm:text-base font-bold text-white">C. Laporan Piket Keliling</h3>
+          <h3 class="text-sm sm:text-base font-bold text-white">C. Laporan Piket Umum</h3>
           <p class="text-xs text-slate-400">Jepret kondisi ruangan bertahap (maksimal 12 foto), lalu isi keterangan &amp; kirim</p>
         </div>
 
@@ -380,7 +380,7 @@
               </button>
             </div>
 
-            <!-- Toggle Orientasi Piket Keliling -->
+            <!-- Toggle Orientasi Piket Umum -->
             <div class="flex items-center justify-between gap-2 rounded-xl border border-slate-800 bg-[#121826] px-3 py-2">
               <span class="text-[11px] font-medium text-slate-300">Orientasi Foto Berikutnya:</span>
               <div class="inline-flex rounded-lg bg-[#0b0f17] p-0.5 border border-slate-700">
@@ -400,7 +400,7 @@
                 <video id="piketCameraVideo" autoplay playsinline muted class="h-full w-full object-cover"></video>
                 <div class="absolute top-2 left-2 right-2 flex items-center justify-between gap-1">
                   <span id="piketCameraLabel" class="rounded-lg bg-black/75 px-2 py-1 text-[10px] font-bold text-emerald-300 backdrop-blur">
-                    Piket Keliling
+                    Piket Umum
                   </span>
                   <button type="button" onclick="stopPiketCamera()" class="rounded-lg bg-rose-500/80 px-2 py-1 text-[10px] font-bold text-white">
                     Tutup
@@ -424,11 +424,11 @@
 
           <div>
             <label for="piketKeteranganInput" class="block text-xs font-semibold text-slate-300 mb-1.5">
-              2. Keterangan Laporan Piket Keliling
+              2. Keterangan Laporan Piket Umum
             </label>
             <textarea id="piketKeteranganInput" rows="3" placeholder="Contoh: Ruang produksi, gudang, dan lobi aman, lampu & AC mati sesuai SOP..."
               class="w-full rounded-xl border border-slate-700 bg-[#0b0f17] px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-emerald-400 focus:outline-none"></textarea>
-            <p class="text-[11px] text-slate-500 mt-1">Otomatis diawali penulisan <span class="text-slate-300">Piket Keliling</span> saat disimpan.</p>
+            <p class="text-[11px] text-slate-500 mt-1">Otomatis diawali penulisan <span class="text-slate-300">Piket Umum</span> saat disimpan.</p>
           </div>
 
           <div id="piketUploadProgressBox" class="hidden rounded-xl border border-emerald-500/30 bg-[#0b0f17] p-3 space-y-1.5">
@@ -442,7 +442,7 @@
           </div>
 
           <button id="btnSubmitPiket" type="submit" class="w-full rounded-xl bg-emerald-500 py-3.5 text-sm font-bold text-slate-950 hover:bg-emerald-400 active:scale-[0.99] transition disabled:opacity-50">
-            Kirim Laporan Piket Keliling
+            Kirim Laporan Piket Umum
           </button>
         </form>
       </div>
@@ -478,7 +478,7 @@
             Laporan Retur
           </button>
           <button id="adminTabPiket" onclick="switchAdminTab('piket')" class="rounded-lg px-3.5 py-2 text-xs font-bold text-slate-400 hover:text-white transition">
-            Piket Keliling
+            Piket Umum
           </button>
           <button id="adminTabRekap" onclick="switchAdminTab('rekap')" class="rounded-lg px-3.5 py-2 text-xs font-bold text-slate-400 hover:text-white transition">
             Rekap Harian
@@ -671,15 +671,15 @@
         </div>
       </div>
 
-      <!-- SUB-TAB 3: LAPORAN PIKET KELILING -->
+      <!-- SUB-TAB 3: LAPORAN PIKET UMUM -->
       <div id="adminPanelPiket" class="hidden space-y-5">
         <div class="grid grid-cols-2 gap-3">
           <div class="rounded-2xl border border-slate-800 bg-[#121826] p-4">
-            <p class="text-xs text-slate-400">Piket Keliling Hari Ini</p>
+            <p class="text-xs text-slate-400">Piket Umum Hari Ini</p>
             <p id="statPiketToday" class="mt-1 text-2xl font-bold text-white">0</p>
           </div>
           <div class="rounded-2xl border border-slate-800 bg-[#121826] p-4">
-            <p class="text-xs text-slate-400">Total Laporan Piket Keliling</p>
+            <p class="text-xs text-slate-400">Total Laporan Piket Umum</p>
             <p id="statPiketTotal" class="mt-1 text-2xl font-bold text-emerald-400">0</p>
           </div>
         </div>
@@ -861,7 +861,7 @@
   </main>
 
   <!-- ===================================================== -->
-  <!-- MODAL LIHAT FOTO (SINGLE & SLIDE PIKET KELILING)       -->
+  <!-- MODAL LIHAT FOTO (SINGLE & SLIDE PIKET UMUM)           -->
   <!-- ===================================================== -->
   <div id="photoViewerModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 p-3.5 backdrop-blur-xs">
     <div class="w-full max-w-3xl rounded-2xl border border-slate-700 bg-[#121826] p-4 shadow-2xl space-y-3 max-h-[92vh] overflow-y-auto">
@@ -895,7 +895,7 @@
           ontouchstart="handleSlideTouchStart(event)"
           ontouchend="handleSlideTouchEnd(event)"
           class="relative overflow-hidden rounded-xl border border-slate-800 bg-black flex items-center justify-center min-h-[260px] sm:min-h-[360px] select-none">
-          <img id="slideMainImg" onclick="openFullScreenPhoto(this.src)" alt="Slide Piket Keliling"
+          <img id="slideMainImg" onclick="openFullScreenPhoto(this.src)" alt="Slide Piket Umum"
             title="Klik untuk Full Screen"
             class="max-h-[62vh] w-full object-contain cursor-zoom-in" />
 
@@ -1017,7 +1017,7 @@
     let securityHistoryCache = [];
     let forcePinChangeMode = false;
 
-    // Orientasi Foto (Retur default portrait, Piket Keliling default landscape)
+    // Orientasi Foto (Retur default portrait, Piket Umum default landscape)
     let returOrientation = 'portrait'; // 'portrait' | 'landscape'
     let piketOrientation = 'landscape'; // 'portrait' | 'landscape'
 
@@ -1028,7 +1028,7 @@
     let frontPhotoCanvas = null;
     let paketFinalBase64 = '';
 
-    // State Kamera & Daftar Foto Piket Keliling (Max 12)
+    // State Kamera & Daftar Foto Piket Umum (Max 12)
     let piketStream = null;
     let piketPhotosBase64 = [];
 
@@ -1353,7 +1353,7 @@
         applyPiketOrientationUI();
         renderPiketThumbs();
 
-        document.getElementById('secHistoryTitle').textContent = 'Riwayat Piket Keliling Anda Hari Ini';
+        document.getElementById('secHistoryTitle').textContent = 'Riwayat Piket Umum Anda Hari Ini';
         document.getElementById('secHistorySub').textContent = 'Geser slide foto ruangan atau klik untuk Full Screen';
       }
 
@@ -1361,7 +1361,7 @@
     }
 
     // =====================================================
-    // ORIENTASI POTRAIT / LANDSCAPE (RETUR & PIKET KELILING)
+    // ORIENTASI POTRAIT / LANDSCAPE (RETUR & PIKET UMUM)
     // =====================================================
     function setReturOrientation(orient) {
       returOrientation = orient === 'landscape' ? 'landscape' : 'portrait';
@@ -1641,11 +1641,11 @@
     }
 
     // =====================================================
-    // KAMERA PIKET KELILING (MAX 12 FOTO BERTAHAP)
+    // KAMERA PIKET UMUM (MAX 12 FOTO BERTAHAP)
     // =====================================================
     async function startPiketCamera() {
       if (piketPhotosBase64.length >= MAX_PIKET_PHOTOS) {
-        return showAlert(`Jatah maksimal ${MAX_PIKET_PHOTOS} foto Piket Keliling sudah tercapai.`, 'info');
+        return showAlert(`Jatah maksimal ${MAX_PIKET_PHOTOS} foto Piket Umum sudah tercapai.`, 'info');
       }
       stopPiketCamera();
       applyPiketOrientationUI();
@@ -1666,7 +1666,7 @@
         await video.play();
       } catch (err) {
         stopPiketCamera();
-        showAlert('Gagal membuka kamera Piket Keliling: ' + err.message, 'error');
+        showAlert('Gagal membuka kamera Piket Umum: ' + err.message, 'error');
       }
     }
 
@@ -1682,7 +1682,7 @@
     function capturePiketPhoto() {
       if (piketPhotosBase64.length >= MAX_PIKET_PHOTOS) {
         stopPiketCamera();
-        return showAlert(`Maksimal ${MAX_PIKET_PHOTOS} foto per laporan Piket Keliling.`, 'info');
+        return showAlert(`Maksimal ${MAX_PIKET_PHOTOS} foto per laporan Piket Umum.`, 'info');
       }
 
       const video = document.getElementById('piketCameraVideo');
@@ -1773,7 +1773,7 @@
     }
 
     // =====================================================
-    // SUBMIT LAPORAN SEKURITI (PICKUP, RETUR, PIKET KELILING)
+    // SUBMIT LAPORAN SEKURITI (PICKUP, RETUR, PIKET UMUM)
     // =====================================================
     async function loadKurirAktif() {
       const grid = document.getElementById('kurirGrid');
@@ -1868,10 +1868,10 @@
 
       const totalPhotos = piketPhotosBase64.length;
       if (!totalPhotos) {
-        return showAlert('Ambil minimal 1 foto suasana ruangan untuk Piket Keliling.', 'error');
+        return showAlert('Ambil minimal 1 foto suasana ruangan untuk Piket Umum.', 'error');
       }
       if (totalPhotos > MAX_PIKET_PHOTOS) {
-        return showAlert(`Maksimal ${MAX_PIKET_PHOTOS} foto per laporan Piket Keliling.`, 'error');
+        return showAlert(`Maksimal ${MAX_PIKET_PHOTOS} foto per laporan Piket Umum.`, 'error');
       }
 
       const keterangan = document.getElementById('piketKeteranganInput').value.trim();
@@ -1879,7 +1879,7 @@
       btn.disabled = true;
       btn.textContent = `Mengunggah ${totalPhotos} foto...`;
 
-      setPiketProgress(15, `Menyiapkan ${totalPhotos} foto Piket Keliling...`);
+      setPiketProgress(15, `Menyiapkan ${totalPhotos} foto Piket Umum...`);
       let currentPct = 15;
       const progressTicker = setInterval(() => {
         if (currentPct < 82) {
@@ -1899,7 +1899,7 @@
 
         if (data.status !== 'ok') {
           hidePiketProgress();
-          return showAlert(data.message || 'Gagal mengirim Piket Keliling.', 'error');
+          return showAlert(data.message || 'Gagal mengirim Piket Umum.', 'error');
         }
 
         setPiketProgress(100, 'Selesai! Menyimpan catatan laporan...');
@@ -1907,7 +1907,7 @@
         document.getElementById('piketKeteranganInput').value = '';
         renderPiketThumbs();
 
-        showAlert(data.message || 'Laporan Piket Keliling berhasil disimpan.', 'success');
+        showAlert(data.message || 'Laporan Piket Umum berhasil disimpan.', 'success');
         await loadCurrentSecurityHistory();
         setTimeout(() => hidePiketProgress(), 1200);
       } catch (err) {
@@ -1916,7 +1916,7 @@
         showAlert(err.message, 'error');
       } finally {
         btn.disabled = false;
-        btn.textContent = 'Kirim Laporan Piket Keliling';
+        btn.textContent = 'Kirim Laporan Piket Umum';
       }
     }
 
@@ -2108,7 +2108,7 @@
 
     function openSlidePhotoModal(urls, startIdx, title, subtitle) {
       const list = Array.isArray(urls) ? urls.filter(Boolean) : [];
-      if (!list.length) return showAlert('Tidak ada foto Piket Keliling.', 'info');
+      if (!list.length) return showAlert('Tidak ada foto Piket Umum.', 'info');
 
       slideUrls = list;
       slideIndex = Math.max(0, Math.min(list.length - 1, startIdx || 0));
@@ -2116,7 +2116,7 @@
       document.getElementById('singlePhotoBox').classList.add('hidden');
       document.getElementById('slidePhotoBox').classList.remove('hidden');
 
-      document.getElementById('photoModalTitle').textContent = title || 'Piket Keliling';
+      document.getElementById('photoModalTitle').textContent = title || 'Piket Umum';
       document.getElementById('photoModalSub').textContent = subtitle || '';
 
       renderSlideState();
@@ -2546,7 +2546,7 @@
 
       const wrap = document.getElementById('adminPiketList');
       if (!filtered.length) {
-        wrap.innerHTML = '<p class="col-span-full py-6 text-center text-xs text-slate-400">Tidak ada laporan Piket Keliling pada tanggal/filter ini.</p>';
+        wrap.innerHTML = '<p class="col-span-full py-6 text-center text-xs text-slate-400">Tidak ada laporan Piket Umum pada tanggal/filter ini.</p>';
         return;
       }
 
@@ -2732,7 +2732,7 @@
           ? s.piketItems.map((it) =>
               `<span class="inline-block rounded bg-emerald-500/10 border border-emerald-500/25 px-2 py-0.5 text-[11px] text-emerald-200">Upload: <strong>${escapeHtml(it.waktu)}</strong> (${escapeHtml(it.jumlahFoto)} foto)</span>`
             ).join(' ')
-          : '<span class="text-[11px] text-slate-500">Tidak ada Piket Keliling</span>';
+          : '<span class="text-[11px] text-slate-500">Tidak ada Piket Umum</span>';
 
         return `
           <div class="rounded-xl border border-slate-800 bg-[#0b0f17] p-3.5 space-y-2.5">
@@ -2746,7 +2746,7 @@
               <div class="flex flex-wrap gap-1.5 text-[11px]">
                 <span class="rounded bg-sky-500/15 px-2 py-0.5 font-semibold text-sky-300">Pickup: ${s.pickupItems.length}x (${s.totalPickupPaket} pkt)</span>
                 <span class="rounded bg-amber-500/15 px-2 py-0.5 font-semibold text-amber-300">Retur: ${s.returItems.length}x (${s.totalReturPaket} pkt)</span>
-                <span class="rounded bg-emerald-500/15 px-2 py-0.5 font-semibold text-emerald-300">Piket Keliling: ${s.piketItems.length}x</span>
+                <span class="rounded bg-emerald-500/15 px-2 py-0.5 font-semibold text-emerald-300">Piket Umum: ${s.piketItems.length}x</span>
               </div>
             </div>
 
@@ -2760,7 +2760,7 @@
                 <div class="mt-1 flex flex-wrap gap-1.5">${returDetailHtml}</div>
               </div>
               <div>
-                <span class="text-[11px] font-semibold text-slate-400 mr-1.5">Waktu Upload Piket Keliling:</span>
+                <span class="text-[11px] font-semibold text-slate-400 mr-1.5">Waktu Upload Piket Umum:</span>
                 <div class="mt-1 flex flex-wrap gap-1.5">${piketDetailHtml}</div>
               </div>
             </div>
