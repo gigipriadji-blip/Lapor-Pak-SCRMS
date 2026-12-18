@@ -180,7 +180,7 @@
 
           <div>
             <label class="block text-xs font-medium text-slate-300 mb-1">ID Admin</label>
-            <input id="adminIdInput" type="text" required placeholder="Contoh: ADM01"
+            <input id="adminIdInput" type="text" required placeholder="Contoh: SUP01 / HRD01"
               class="w-full rounded-xl border border-slate-700 bg-[#0b0f17] px-3.5 py-2.5 text-sm text-white uppercase focus:border-sky-400 focus:outline-none" />
           </div>
 
@@ -803,7 +803,7 @@
         </div>
       </div>
 
-      <!-- SUB-TAB 5: SETTING (USER & KURIR) -->
+      <!-- SUB-TAB 5: SETTING (USER, KURIR & CLEANUP SUPER ADMIN) -->
       <div id="adminPanelSetting" class="hidden space-y-6">
         <div class="rounded-2xl border border-slate-800 bg-[#121826] p-4 sm:p-5">
           <h3 class="text-sm font-bold text-white mb-3">Tambah Staf Sekuriti / Admin</h3>
@@ -842,18 +842,78 @@
         </div>
 
         <div class="rounded-2xl border border-slate-800 bg-[#121826] p-4 sm:p-5 space-y-4">
-          <h3 class="text-sm font-bold text-white">Kelola Daftar Ekspedisi / Kurir</h3>
-          <form onsubmit="addKurir(event)" class="flex flex-col sm:flex-row gap-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-bold text-white">Kelola Daftar Ekspedisi / Kurir</h3>
+              <p id="kurirSuperAdminNote" class="text-[11px] text-amber-300 mt-0.5">
+                Perubahan daftar kurir hanya dapat dilakukan oleh Super Admin.
+              </p>
+            </div>
+          </div>
+
+          <form id="formAddKurir" onsubmit="addKurir(event)" class="flex flex-col sm:flex-row gap-2.5">
             <input id="newKurirKode" type="text" required placeholder="Kode (misal: LION)"
               class="sm:w-36 rounded-xl border border-slate-700 bg-[#0b0f17] px-3 py-2 text-xs text-white uppercase focus:border-sky-400 focus:outline-none" />
             <input id="newKurirNama" type="text" required placeholder="Nama Ekspedisi (misal: Lion Parcel)"
               class="flex-1 rounded-xl border border-slate-700 bg-[#0b0f17] px-3 py-2 text-xs text-white focus:border-sky-400 focus:outline-none" />
-            <button type="submit" class="rounded-xl bg-emerald-500 px-4 py-2 text-xs font-bold text-slate-950 hover:bg-emerald-400 transition">
+            <button id="btnAddKurir" type="submit" class="rounded-xl bg-emerald-500 px-4 py-2 text-xs font-bold text-slate-950 hover:bg-emerald-400 transition">
               + Tambah Kurir
             </button>
           </form>
 
           <div id="adminKurirList" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+        </div>
+
+        <!-- PANEL KHUSUS SUPER ADMIN: PURGE DATA > 90 HARI (BATCH 50) -->
+        <div id="superAdminCleanupPanel" class="hidden rounded-2xl border border-rose-500/40 bg-[#121826] p-4 sm:p-5 space-y-4">
+          <div class="flex flex-wrap items-start justify-between gap-2 border-b border-slate-800 pb-3">
+            <div>
+              <span class="inline-block rounded bg-rose-500/15 border border-rose-500/35 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-rose-300">
+                Khusus Super Admin
+              </span>
+              <h3 class="text-sm sm:text-base font-bold text-white mt-1">Pembersihan Data &amp; Foto &gt; 90 Hari</h3>
+              <p class="text-xs text-slate-400 mt-0.5">
+                Menghapus permanen baris sheet (<code>Logs</code>, <code>Logs_Retur</code>, <code>Logs_Piket</code>) beserta file foto di Google Drive per <strong>50 laporan</strong> per klik.
+              </p>
+            </div>
+          </div>
+
+          <div id="cleanupPreviewCard" class="rounded-xl border border-slate-800 bg-[#0b0f17] p-3.5 text-xs text-slate-300 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-slate-400">Status Preview:</span>
+              <span id="cleanupCutoffText" class="font-mono text-sky-300">Belum dicek</span>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1">
+              <div class="rounded-lg bg-[#121826] p-2.5 border border-slate-800">
+                <p class="text-[10px] text-slate-400">Pickup &gt; 90h</p>
+                <p id="cleanupCountPickup" class="text-base font-bold text-white">-</p>
+              </div>
+              <div class="rounded-lg bg-[#121826] p-2.5 border border-slate-800">
+                <p class="text-[10px] text-slate-400">Retur &gt; 90h</p>
+                <p id="cleanupCountRetur" class="text-base font-bold text-amber-300">-</p>
+              </div>
+              <div class="rounded-lg bg-[#121826] p-2.5 border border-slate-800">
+                <p class="text-[10px] text-slate-400">Piket &gt; 90h</p>
+                <p id="cleanupCountPiket" class="text-base font-bold text-emerald-300">-</p>
+              </div>
+              <div class="rounded-lg bg-[#121826] p-2.5 border border-slate-800">
+                <p class="text-[10px] text-slate-400">Estimasi File Drive</p>
+                <p id="cleanupCountFiles" class="text-base font-bold text-rose-300">-</p>
+              </div>
+            </div>
+            <p id="cleanupApiStatusText" class="text-[11px] text-slate-400 pt-1"></p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button id="btnPreviewCleanup" type="button" onclick="previewCleanup90d()"
+              class="rounded-xl border border-sky-500/40 bg-sky-500/15 px-4 py-2.5 text-xs font-bold text-sky-300 hover:bg-sky-500/25 transition">
+              🔍 Cek Data &gt; 90 Hari
+            </button>
+            <button id="btnPurgeCleanup" type="button" onclick="purgeCleanup90d()" disabled
+              class="rounded-xl bg-rose-600 px-4 py-2.5 text-xs font-bold text-white hover:bg-rose-500 transition disabled:opacity-40 disabled:cursor-not-allowed">
+              🗑️ Hapus Permanen Batch (Max 50)
+            </button>
+          </div>
         </div>
       </div>
     </section>
@@ -1040,6 +1100,9 @@
     // State PWA Install
     let deferredInstallPrompt = null;
 
+    // State Cleanup > 90 Hari
+    let lastCleanupPreview = null;
+
     window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault();
       deferredInstallPrompt = e;
@@ -1120,12 +1183,21 @@
     function setContainerWidthForRole(role) {
       const navInner = document.getElementById('topNavInner');
       const mainEl = document.getElementById('mainContainer');
-      const isWideAdmin = role === 'admin';
+      const isWideAdmin = role === 'admin' || role === 'super_admin';
 
       navInner.classList.toggle('max-w-7xl', isWideAdmin);
       navInner.classList.toggle('max-w-5xl', !isWideAdmin);
       mainEl.classList.toggle('max-w-7xl', isWideAdmin);
       mainEl.classList.toggle('max-w-5xl', !isWideAdmin);
+    }
+
+    function isAdminSession() {
+      const r = session && String(session.role || '').toLowerCase();
+      return r === 'admin' || r === 'super_admin';
+    }
+
+    function isSuperAdminSession() {
+      return session && String(session.role || '').toLowerCase() === 'super_admin';
     }
 
     function showAlert(message, type = 'info') {
@@ -1247,6 +1319,7 @@
       renderPiketThumbs();
 
       session = null;
+      lastCleanupPreview = null;
       adminCache = { logs: [], retur_logs: [], piket_logs: [], users: [], kurir: [] };
       securityHistoryCache = [];
       localStorage.removeItem(STORAGE_KEY);
@@ -1267,7 +1340,9 @@
       document.getElementById('viewLogin').classList.add('hidden');
       document.getElementById('sessionActions').classList.remove('hidden');
       document.getElementById('sessionActions').classList.add('flex');
-      document.getElementById('userBadge').textContent = `${session.nama} (${session.user_id})`;
+
+      const roleLabel = session.role === 'super_admin' ? 'SUPER ADMIN' : session.role.toUpperCase();
+      document.getElementById('userBadge').textContent = `${session.nama} (${session.user_id} • ${roleLabel})`;
 
       if (session.role === 'security') {
         document.getElementById('viewSecurity').classList.remove('hidden');
@@ -1286,9 +1361,28 @@
         document.getElementById('viewAdmin').classList.remove('hidden');
         document.getElementById('viewSecurity').classList.add('hidden');
         document.getElementById('btnOpenChangePin').classList.add('hidden');
-        document.getElementById('navSubtitle').textContent = 'Dashboard & Pengaturan Admin';
+        document.getElementById('navSubtitle').textContent = isSuperAdminSession()
+          ? 'Dashboard & Pengaturan Super Admin'
+          : 'Dashboard & Pengaturan Admin';
+        applySuperAdminSettingUI();
         loadAdminData();
       }
+    }
+
+    function applySuperAdminSettingUI() {
+      const isSup = isSuperAdminSession();
+      document.getElementById('superAdminCleanupPanel').classList.toggle('hidden', !isSup);
+
+      const formKurir = document.getElementById('formAddKurir');
+      formKurir.classList.toggle('hidden', !isSup);
+
+      const note = document.getElementById('kurirSuperAdminNote');
+      note.textContent = isSup
+        ? 'Anda login sebagai Super Admin: dapat menambah dan menonaktifkan kurir.'
+        : 'Mode baca saja: perubahan daftar kurir hanya dapat dilakukan oleh Super Admin.';
+      note.className = isSup
+        ? 'text-[11px] text-emerald-300 mt-0.5'
+        : 'text-[11px] text-amber-300 mt-0.5';
     }
 
     // =====================================================
@@ -2079,10 +2173,6 @@
       return id ? `https://drive.google.com/thumbnail?id=${id}&sz=w1600` : url;
     }
 
-    function isAdminSession() {
-      return session && String(session.role).toLowerCase() === 'admin';
-    }
-
     function openSinglePhotoModal(fotoUrl, title, subtitle) {
       if (!fotoUrl) return showAlert('Tidak ada lampiran foto.', 'info');
       document.getElementById('singlePhotoBox').classList.remove('hidden');
@@ -2779,11 +2869,18 @@
       tbody.innerHTML = adminCache.users.map((u) => {
         const isActive = String(u.status).toUpperCase() === 'AKTIF';
         const isSelf = String(u.user_id).toUpperCase() === String(session.user_id).toUpperCase();
+        const roleNorm = String(u.role || '').toLowerCase();
+        const roleBadgeClass = roleNorm === 'super_admin'
+          ? 'bg-rose-500/15 text-rose-300 border border-rose-500/30'
+          : (roleNorm === 'admin' ? 'bg-sky-500/15 text-sky-300 border border-sky-500/30' : 'bg-slate-800 text-slate-300');
+
         return `
           <tr>
             <td class="py-2.5 pr-3 font-mono text-[11px] text-slate-400">${escapeHtml(u.user_id)}</td>
             <td class="py-2.5 pr-3 font-semibold text-white">${escapeHtml(u.nama)}</td>
-            <td class="py-2.5 pr-3 uppercase text-[11px] text-slate-300">${escapeHtml(u.role)}</td>
+            <td class="py-2.5 pr-3 uppercase text-[11px]">
+              <span class="rounded px-2 py-0.5 font-semibold ${roleBadgeClass}">${escapeHtml(u.role)}</span>
+            </td>
             <td class="py-2.5 pr-3 font-mono text-sky-300">${escapeHtml(u.pin)}</td>
             <td class="py-2.5 pr-3">
               <span class="rounded px-2 py-0.5 text-[11px] ${u.wajib_ganti_pin === 'YA' ? 'bg-amber-500/15 text-amber-300' : 'bg-slate-800 text-slate-400'}">
@@ -2866,18 +2963,23 @@
         wrap.innerHTML = '<p class="text-xs text-slate-400">Belum ada data kurir.</p>';
         return;
       }
+      const canManage = isSuperAdminSession();
       wrap.innerHTML = adminCache.kurir.map((k) => {
         const isActive = String(k.status).toUpperCase() === 'AKTIF';
+        const actionBtn = canManage
+          ? `<button onclick="toggleKurir('${escapeAttr(k.kode_kurir)}')"
+              class="rounded-lg border border-slate-700 bg-slate-800 px-2.5 py-1 text-[11px] font-medium text-slate-200 hover:bg-slate-700 transition">
+              ${isActive ? 'Matikan' : 'Aktifkan'}
+            </button>`
+          : `<span class="rounded-lg border border-slate-800 bg-slate-900 px-2 py-1 text-[10px] text-slate-500">Terkunci</span>`;
+
         return `
           <div class="flex items-center justify-between rounded-xl border border-slate-800 bg-[#0b0f17] px-3.5 py-2.5">
             <div>
               <p class="text-xs font-bold text-white">${escapeHtml(k.nama_kurir)}</p>
               <p class="text-[11px] ${isActive ? 'text-emerald-400' : 'text-rose-400'}">${escapeHtml(k.kode_kurir)} • ${escapeHtml(k.status)}</p>
             </div>
-            <button onclick="toggleKurir('${escapeAttr(k.kode_kurir)}')"
-              class="rounded-lg border border-slate-700 bg-slate-800 px-2.5 py-1 text-[11px] font-medium text-slate-200 hover:bg-slate-700 transition">
-              ${isActive ? 'Matikan' : 'Aktifkan'}
-            </button>
+            ${actionBtn}
           </div>
         `;
       }).join('');
@@ -2885,6 +2987,8 @@
 
     async function addKurir(e) {
       e.preventDefault();
+      if (!isSuperAdminSession()) return showAlert('Akses kelola kurir khusus Super Admin.', 'error');
+
       const kode = document.getElementById('newKurirKode').value.trim().toUpperCase();
       const nama = document.getElementById('newKurirNama').value.trim();
 
@@ -2907,6 +3011,8 @@
     }
 
     async function toggleKurir(kode) {
+      if (!isSuperAdminSession()) return showAlert('Akses kelola kurir khusus Super Admin.', 'error');
+
       try {
         const data = await apiPost({
           action: 'manage_kurir',
@@ -2919,6 +3025,81 @@
         loadAdminData();
       } catch (err) {
         showAlert(err.message, 'error');
+      }
+    }
+
+    // =====================================================
+    // SUPER ADMIN: CLEANUP > 90 HARI (BATCH 50)
+    // =====================================================
+    async function previewCleanup90d() {
+      if (!isSuperAdminSession()) return showAlert('Akses pembersihan data khusus Super Admin.', 'error');
+
+      const btn = document.getElementById('btnPreviewCleanup');
+      const purgeBtn = document.getElementById('btnPurgeCleanup');
+      btn.disabled = true;
+      btn.textContent = 'Mengecek...';
+
+      try {
+        const data = await apiPost({ action: 'preview_cleanup_90d', admin_id: session.user_id });
+        if (data.status !== 'ok') return showAlert(data.message || 'Gagal mengecek data.', 'error');
+
+        const d = data.data || {};
+        lastCleanupPreview = d;
+
+        document.getElementById('cleanupCutoffText').textContent = `Batas: < ${d.cutoff_date}`;
+        document.getElementById('cleanupCountPickup').textContent = d.pickup_rows ?? 0;
+        document.getElementById('cleanupCountRetur').textContent = d.retur_rows ?? 0;
+        document.getElementById('cleanupCountPiket').textContent = d.piket_rows ?? 0;
+        document.getElementById('cleanupCountFiles').textContent = d.estimated_files ?? 0;
+
+        document.getElementById('cleanupApiStatusText').textContent = d.drive_api_ready
+          ? 'Drive API v3 aktif: file foto akan dihapus permanen (fallback ke Trash bila gagal).'
+          : 'Peringatan: Drive API v3 belum terdeteksi, file mungkin masuk Trash.';
+
+        const totalRows = d.total_rows || 0;
+        purgeBtn.disabled = totalRows === 0;
+        purgeBtn.textContent = totalRows > 0
+          ? `🗑️ Hapus Permanen Batch (Max ${Math.min(50, totalRows)} dari ${totalRows})`
+          : '🗑️ Hapus Permanen Batch (Max 50)';
+
+        showAlert(`Preview selesai: ${totalRows} baris (> 90 hari), estimasi ${d.estimated_files || 0} file Drive.`, 'info');
+      } catch (err) {
+        showAlert(err.message, 'error');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '🔍 Cek Data > 90 Hari';
+      }
+    }
+
+    async function purgeCleanup90d() {
+      if (!isSuperAdminSession()) return showAlert('Akses pembersihan data khusus Super Admin.', 'error');
+
+      const totalRows = (lastCleanupPreview && lastCleanupPreview.total_rows) || 0;
+      const batchSize = Math.min(50, totalRows || 50);
+      const ok = confirm(
+        `PERINGATAN HAPUS PERMANEN!\n\n` +
+        `Anda akan menghapus maksimal ${batchSize} laporan (> 90 hari) beserta file fotonya di Google Drive secara permanen.\n` +
+        `Data yang sudah dihapus tidak bisa dikembalikan.\n\nLanjutkan?`
+      );
+      if (!ok) return;
+
+      const btn = document.getElementById('btnPurgeCleanup');
+      const prevBtn = document.getElementById('btnPreviewCleanup');
+      btn.disabled = true;
+      prevBtn.disabled = true;
+      btn.textContent = 'Menghapus batch...';
+
+      try {
+        const data = await apiPost({ action: 'purge_cleanup_90d', admin_id: session.user_id });
+        if (data.status !== 'ok') return showAlert(data.message || 'Gagal menghapus data.', 'error');
+
+        showAlert(data.message || 'Batch pembersihan selesai.', 'success');
+        await loadAdminData();
+        await previewCleanup90d();
+      } catch (err) {
+        showAlert(err.message, 'error');
+      } finally {
+        prevBtn.disabled = false;
       }
     }
 
