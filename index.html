@@ -483,7 +483,7 @@
           <button id="adminTabRekap" onclick="switchAdminTab('rekap')" class="rounded-lg px-3.5 py-2 text-xs font-bold text-slate-400 hover:text-white transition">
             Rekap Harian
           </button>
-          <button id="adminTabSetting" onclick="switchAdminTab('setting')" class="rounded-lg px-3.5 py-2 text-xs font-bold text-slate-400 hover:text-white transition">
+          <button id="adminTabSetting" onclick="switchAdminTab('setting')" class="hidden rounded-lg px-3.5 py-2 text-xs font-bold text-slate-400 hover:text-white transition">
             Setting
           </button>
         </div>
@@ -803,7 +803,7 @@
         </div>
       </div>
 
-      <!-- SUB-TAB 5: SETTING (USER, KURIR & CLEANUP SUPER ADMIN) -->
+      <!-- SUB-TAB 5: SETTING (KHUSUS SUPER ADMIN) -->
       <div id="adminPanelSetting" class="hidden space-y-6">
         <div class="rounded-2xl border border-slate-800 bg-[#121826] p-4 sm:p-5">
           <h3 class="text-sm font-bold text-white mb-3">Tambah Staf Sekuriti / Admin</h3>
@@ -845,8 +845,8 @@
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h3 class="text-sm font-bold text-white">Kelola Daftar Ekspedisi / Kurir</h3>
-              <p id="kurirSuperAdminNote" class="text-[11px] text-amber-300 mt-0.5">
-                Perubahan daftar kurir hanya dapat dilakukan oleh Super Admin.
+              <p id="kurirSuperAdminNote" class="text-[11px] text-emerald-300 mt-0.5">
+                Anda login sebagai Super Admin: dapat menambah dan menonaktifkan kurir.
               </p>
             </div>
           </div>
@@ -1365,12 +1365,21 @@
           ? 'Dashboard & Pengaturan Super Admin'
           : 'Dashboard & Pengaturan Admin';
         applySuperAdminSettingUI();
+        switchAdminTab('pickup');
         loadAdminData();
       }
     }
 
     function applySuperAdminSettingUI() {
       const isSup = isSuperAdminSession();
+      const tabSetting = document.getElementById('adminTabSetting');
+      const panelSetting = document.getElementById('adminPanelSetting');
+
+      tabSetting.classList.toggle('hidden', !isSup);
+      if (!isSup) {
+        panelSetting.classList.add('hidden');
+      }
+
       document.getElementById('superAdminCleanupPanel').classList.toggle('hidden', !isSup);
 
       const formKurir = document.getElementById('formAddKurir');
@@ -2364,6 +2373,9 @@
     // HALAMAN ADMIN: DEFAULT HARI INI & RENTANG TANGGAL
     // =====================================================
     function switchAdminTab(tab) {
+      if (tab === 'setting' && !isSuperAdminSession()) {
+        tab = 'pickup';
+      }
       const tabs = ['pickup', 'retur', 'piket', 'rekap', 'setting'];
       tabs.forEach((t) => {
         const btn = document.getElementById('adminTab' + t.charAt(0).toUpperCase() + t.slice(1));
@@ -2861,6 +2873,10 @@
 
     function renderAdminUsers() {
       const tbody = document.getElementById('adminUsersBody');
+      if (!isSuperAdminSession()) {
+        tbody.innerHTML = '<tr><td colspan="7" class="py-4 text-center text-slate-400">Akses kelola akun khusus Super Admin.</td></tr>';
+        return;
+      }
       if (!adminCache.users.length) {
         tbody.innerHTML = '<tr><td colspan="7" class="py-4 text-center text-slate-400">Belum ada user.</td></tr>';
         return;
@@ -2911,6 +2927,8 @@
 
     async function addUser(e) {
       e.preventDefault();
+      if (!isSuperAdminSession()) return showAlert('Akses kelola akun khusus Super Admin.', 'error');
+
       const nama = document.getElementById('newUserName').value.trim();
       const role = document.getElementById('newUserRole').value;
       const pin = document.getElementById('newUserPin').value.trim();
@@ -2927,6 +2945,8 @@
     }
 
     async function resetUserPin(targetUserId, namaUser) {
+      if (!isSuperAdminSession()) return showAlert('Akses reset PIN khusus Super Admin.', 'error');
+
       const pinBaru = prompt(`Masukkan PIN reset (4–6 digit angka) untuk ${namaUser} (${targetUserId}):`, '1234');
       if (pinBaru === null) return;
       if (!/^\d{4,6}$/.test(pinBaru.trim())) return showAlert('PIN reset harus 4 sampai 6 digit angka.', 'error');
@@ -2947,6 +2967,8 @@
     }
 
     async function toggleUserStatus(targetUserId) {
+      if (!isSuperAdminSession()) return showAlert('Akses ubah status akun khusus Super Admin.', 'error');
+
       try {
         const data = await apiPost({ action: 'toggle_user_status', admin_id: session.user_id, target_user_id: targetUserId });
         if (data.status !== 'ok') return showAlert(data.message, 'error');
